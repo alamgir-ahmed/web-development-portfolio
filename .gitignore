@@ -1,0 +1,22 @@
+# Dependencies and build output (each app also has its own .gitignore)
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+
+# Local environment files (no project needs them)
+.env*
+
+# Test output (test runs write here; docs/screenshots is kept)
+/screenshots/
+/projects/*/screenshots/
+/projects/*/expected.json
+__pycache__/
+*.pyc
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

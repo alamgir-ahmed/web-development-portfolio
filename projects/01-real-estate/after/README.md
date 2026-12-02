@@ -2,13 +2,14 @@
 
 > **Conceptual portfolio project.** A modern redesign of a fictional international property agency, designed and developed by Alamgir Ahmed. Kestrel & Key Global Homes is not a real company, and all listings, prices and agents are fictional.
 
-**Status:** in development (Phase 4). Done so far:
-- Step 4.1: project setup, design system and site layout
-- Step 4.2: listing data and photos
-- Step 4.3: Properties page, with search, filters, sorting, pagination, currency and unit switchers, and saved homes
-- Step 4.4: property pages, with gallery lightbox, key facts, repayment estimator, area map, validated enquiry form and API
-- Step 4.5: Home, Destinations (with researched foreign-buyer rules and sources), Saved, Buyer Guide, About and Contact pages
-- Step 4.6: SEO (metadata, canonical URLs, Open Graph, sitemap, robots.txt, favicon) and accessibility checks
+**Status:** complete. All automated tests pass and every tested page scores 90+ in all Lighthouse categories (see the [project README](../README.md#6-testing)).
+
+**Main features:**
+- Property search with URL-synced filters, chips, sorting and pagination.
+- Property pages with a gallery lightbox, key facts, a repayment estimator, an area map and an enquiry form with an API.
+- Destination guides with researched foreign-buyer rules.
+- Saved homes, currency and unit preferences.
+- SEO metadata, sitemap, robots.txt and Open Graph images.
 
 ## Tech Stack
 | Area | Choice |
@@ -21,10 +22,10 @@
 ## Project Structure
 ```
 after/
-├── app/            Routes (App Router): layout, pages, 404
-├── components/     Reusable UI (header, footer, logo, ...)
-├── lib/            Site settings and shared logic
-└── public/         Static files
+├── app/            Routes (App Router): pages, API route, sitemap, robots, 404
+├── components/     Reusable UI (cards, filters, gallery, map, forms, ...)
+├── lib/            Data, search logic, currency/units, validation, stores
+└── public/images/  Optimised source photos (served via next/image)
 ```
 
 ## Data and Photos
@@ -71,12 +72,13 @@ A hidden spam-trap field quietly ignores simple bots. **Nothing is stored, email
 Maps use Leaflet with free OpenStreetMap tiles, so no API key is needed. Property maps show an approximate neighbourhood circle, never an exact address.
 
 ## Tests
-Run from `projects/01-real-estate`:
+Unit and data tests need **Node.js 22.18 or newer**, which runs TypeScript directly. The browser tests need Python 3 with Playwright. Run from `projects/01-real-estate`:
 ```bash
 node tests/check_after_data.ts          # data integrity
 node tests/test_after_filters.ts        # search, currency and unit logic (unit tests)
 
 # Browser tests (need Python + Playwright, and the site running: npm run build && npm start)
+mkdir -p screenshots
 node tests/expected_after_results.ts > expected.json
 python3 tests/test_after_step1.py http://localhost:3000 ./screenshots
 python3 tests/test_after_step3.py http://localhost:3000 ./screenshots expected.json
