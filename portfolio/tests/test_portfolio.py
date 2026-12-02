@@ -190,7 +190,7 @@ with sync_playwright() as pw:
     tl = page.locator("section[aria-labelledby=background-title] ol > li")
     tl_text = [tl.nth(i).inner_text() for i in range(tl.count())]
     check("About: timeline has 4 entries", tl.count() == 4, str(tl.count()))
-    check("About: timeline dates match the confirmed history", "2016 – present" in tl_text[1] and "graphic designer" in tl_text[1].lower() and "2012 – 2015" in tl_text[2] and "PLC" in tl_text[2] and "2012" in tl_text[3] and "BSc" in tl_text[3] and "AIUB" in tl_text[3])
+    check("About: timeline dates match the confirmed history", "2016 – present" in tl_text[1] and "graphic designer" in tl_text[1].lower() and "2012 – 2015" in tl_text[2] and "PLC" in tl_text[2] and "2012" in tl_text[3] and "BSc" in tl_text[3] and "American International University-Bangladesh" in tl_text[3])
     check("About: web development entry has no start date", tl_text[0].startswith("Now") and not re.search(r"20\d\d", tl_text[0]))
     banned = [w for w in ["web developer since", "web development since", "years of web", "Used in client work", "expert", "testimonial", "What you can expect"] if w.lower() in main_text.lower()]
     check("About: no invented claims or Home repetition", not banned, ", ".join(banned))

@@ -34,7 +34,7 @@ portfolio/
 │   ├── types.ts                  The Project type every case study follows
 │   └── assets.ts                 Image list (file names and sizes)
 ├── public/projects/01-real-estate/   WebP screenshots for Project 01
-├── public/about/                 About portrait (crop of the owner's photo, 400 and 560 px WebP)
+├── public/about/                 About portrait (crop of the owner's photo, 400 and 680 px WebP)
 └── tests/
     ├── test_portfolio.py         Browser tests (Playwright + axe-core)
     └── projects-data.test.ts     Project data rules (Node's built-in test runner)

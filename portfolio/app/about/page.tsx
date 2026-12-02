@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 
 const portrait = {
   asset: "about/portrait",
-  alt: `${site.name}, wearing glasses and a blue suit, seated at a desk with a laptop.`,
+  alt: `${site.name}, wearing glasses and an olive-green T-shirt, standing in front of a city skyline at night.`,
 };
 
 /** Structured data so search engines can connect the name, role and public profiles. */
@@ -28,7 +28,7 @@ function personJsonLd() {
     name: site.name,
     jobTitle: site.role,
     url: `${site.url}/about`,
-    image: `${site.url}/about/alamgir-ahmed-portrait-560.webp`,
+    image: `${site.url}/about/alamgir-ahmed-portrait-v2-680.webp`,
     sameAs: [site.githubUrl, site.upworkUrl].filter((u) => u.startsWith("https://")),
     alumniOf: { "@type": "CollegeOrUniversity", name: "American International University-Bangladesh (AIUB)" },
   };

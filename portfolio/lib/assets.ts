@@ -40,6 +40,6 @@ export const assets: Record<string, AssetVariant[]> = {
   "01-real-estate/psi-property-desktop-metrics": [{ src: "/projects/01-real-estate/psi-property-desktop-metrics-800.webp", width: 800, height: 262 }, { src: "/projects/01-real-estate/psi-property-desktop-metrics-1565.webp", width: 1565, height: 513 }],
   "01-real-estate/cover-after": [{ src: "/projects/01-real-estate/cover-after-640.webp", width: 640, height: 400 }, { src: "/projects/01-real-estate/cover-after-1200.webp", width: 1200, height: 750 }],
   "01-real-estate/cover-before": [{ src: "/projects/01-real-estate/cover-before-640.webp", width: 640, height: 400 }, { src: "/projects/01-real-estate/cover-before-1200.webp", width: 1200, height: 750 }],
-  // About page portrait: a crop of the owner's original photo (head and shoulders, 4:5). Not retouched.
-  "about/portrait": [{ src: "/about/alamgir-ahmed-portrait-400.webp", width: 400, height: 500 }, { src: "/about/alamgir-ahmed-portrait-560.webp", width: 560, height: 700 }],
+  // About page portrait: a crop of the owner's photo (head and shoulders, 4:5). Not retouched; background kept.
+  "about/portrait": [{ src: "/about/alamgir-ahmed-portrait-v2-400.webp", width: 400, height: 500 }, { src: "/about/alamgir-ahmed-portrait-v2-680.webp", width: 680, height: 850 }],
 };

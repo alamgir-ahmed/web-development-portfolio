@@ -96,7 +96,7 @@ export const timeline = [
   {
     when: "2012",
     title: "BSc in Electrical and Electronic Engineering",
-    place: "AIUB",
+    place: "American International University-Bangladesh",
     text: "Undergraduate degree in electrical and electronic engineering.",
     brings: "A foundation in logic, systems and technical reasoning.",
   },
