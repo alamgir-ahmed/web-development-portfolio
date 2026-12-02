@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Property Details - Kestrel & Key Global Homes</title>
+  <meta name="keywords" content="property, real estate, overseas property, Malaysia, Thailand, Portugal, Mexico, New Zealand, buy, rent, villa, condo">
+  <meta name="description" content="Kestrel &amp; Key Global Homes - fictional conceptual BEFORE website for a portfolio case study.">
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="property">
+  <div class="concept-notice" role="note"><strong>Conceptual portfolio demo:</strong> this is a fictional "before" website created by Alamgir Ahmed for a redesign case study. Kestrel &amp; Key Global Homes is not a real company, and all listings are fictional.</div>
+  <div id="wrapper">
+    <div id="header">
+      <a id="logo" href="index.html">Kestrel &amp; Key<small>Global Homes - Your Key To Property Worldwide!!</small></a>
+      <div id="header-contact">
+        Email: <a href="mailto:hello@kestrelandkey.example">hello@kestrelandkey.example</a><br>
+        Office Hours: Mon - Fri 9am - 6pm (Malaysia Time)
+      </div>
+    </div>
+    <div id="nav"><a href="index.html">Home</a><a href="listings.html">Properties</a><a href="listings.html?country=Malaysia">Malaysia</a><a href="listings.html?country=Portugal">Portugal</a><a href="about.html">About Us</a><a href="contact.html">Contact Us</a></div>
+    <div id="ticker"><span>*** NEW!! Sea view apartments in Penang now available *** Ask us about villas in Portugal and Mexico *** Our office is closed on public holidays *** Rental homes in Chiang Mai and Wellington *** Call us today!! ***</span></div>
+    <div id="columns">
+      <div id="sidebar">
+      <div class="box">
+        <div class="box-title">Quick Search</div>
+        <div class="box-body">
+          <form action="listings.html" method="get">
+            <label for="side-q">Location:</label><br>
+            <input type="text" id="side-q" name="q" size="18"><br><br>
+            <button type="submit">GO &gt;&gt;</button>
+          </form>
+        </div>
+      </div>
+      <div class="box">
+        <div class="box-title">*** HOT DEALS ***</div>
+        <div class="box-body">
+          <span class="hot">NEW!</span> <a href="property.html?id=KK-TH-201">Pool villa in Phuket</a><br><br>
+          <span class="hot">NEW!</span> <a href="property.html?id=KK-PT-303">Restored townhouse in Porto</a><br><br>
+          <span class="hot">NEW!</span> <a href="property.html?id=KK-NZ-502">Lake view home, Queenstown</a>
+        </div>
+      </div>
+      <div class="box">
+        <div class="box-title">Useful Links</div>
+        <div class="box-body">
+          &raquo; <a href="listings.html">All Properties</a><br>
+          &raquo; <a href="listings.html?country=Thailand">Thailand Properties</a><br>
+          &raquo; <a href="listings.html?country=Mexico">Mexico Properties</a><br>
+          &raquo; <a href="listings.html?country=New%20Zealand">New Zealand Properties</a><br>
+          &raquo; <a href="about.html">About Our Company</a><br>
+          &raquo; <a href="contact.html">Contact Our Office</a>
+        </div>
+      </div>
+      <div class="box">
+        <div class="box-title">Did You Know?</div>
+        <div class="box-body">Rules for foreign buyers are different in every country. Contact our office to find out more before you buy!!</div>
+      </div>
+      </div>
+      <div id="content">
+
+        <p><a href="listings.html">&lt;&lt; Back to Properties</a></p>
+        <div id="property"></div>
+        <h3 id="enquiry">Send An Enquiry About This Property</h3>
+        <form id="enquiry-form" class="old-form" novalidate>
+          <div class="form-errors" role="alert"></div>
+          <input type="hidden" id="enquiry-ref" name="ref" value="">
+          <table>
+            <tr><td><label for="enquiry-name">Your Name: *</label></td><td><input type="text" id="enquiry-name" name="name"></td></tr>
+            <tr><td><label for="enquiry-email">Email: *</label></td><td><input type="email" id="enquiry-email" name="email"></td></tr>
+            <tr><td><label for="enquiry-phone">Phone:</label></td><td><input type="text" id="enquiry-phone" name="phone"></td></tr>
+            <tr><td><label for="enquiry-message">Message: *</label></td><td><textarea id="enquiry-message" name="message"></textarea></td></tr>
+            <tr><td></td><td><button type="submit">SUBMIT</button> <small>* required fields</small></td></tr>
+          </table>
+        </form>
+        <div class="form-success" id="enquiry-form-success" role="status">
+          Thank you! Your message has been received.<br>
+          <small>Demo only: this fictional website does not send or store any messages.</small>
+        </div>
+      </div>
+    </div>
+    <div id="footer">
+      <a href="index.html">Home</a> | <a href="listings.html">Properties</a> | <a href="about.html">About Us</a> |
+      <a href="contact.html">Contact Us</a><br>
+      <label for="currency-select">Show prices in:</label>
+      <select id="currency-select">
+        <option value="LOCAL">Local currency</option>
+        <option value="USD">USD</option><option value="MYR">MYR</option><option value="THB">THB</option>
+        <option value="EUR">EUR</option><option value="MXN">MXN</option><option value="NZD">NZD</option>
+      </select>
+      <span id="rates-as-of"></span><br>
+      Copyright &copy; 2026 Kestrel &amp; Key Global Homes (fictional business). All Rights Reserved.<br>
+      Best viewed in a 1024x768 screen resolution.
+    </div>
+  </div>
+  <script src="js/listings.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

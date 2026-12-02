@@ -1,0 +1,260 @@
+/*
+ * Kestrel & Key Global Homes — BEFORE website styles.
+ * This stylesheet is intentionally dated (fixed 960px layout, small mixed
+ * fonts, glossy gradients, crowded boxes) to illustrate common design problems
+ * for a portfolio case study. Only the conceptual notice bar uses modern styling.
+ */
+
+/* ---------- Conceptual project notice (not part of the "old" design) ---------- */
+.concept-notice {
+  background: #111827;
+  color: #f9fafb;
+  font: 13px/1.5 Arial, Helvetica, sans-serif;
+  padding: 8px 16px;
+  text-align: center;
+}
+.concept-notice strong { color: #fcd34d; }
+
+/* ---------- Page ---------- */
+body {
+  margin: 0;
+  background: #e8dfc8 repeating-linear-gradient(45deg, #e8dfc8 0, #e8dfc8 6px, #e2d8bd 6px, #e2d8bd 12px);
+  font-family: Verdana, Tahoma, sans-serif;
+  font-size: 11px;
+  color: #333;
+}
+#wrapper {
+  width: 960px;
+  margin: 10px auto;
+  background: #fff;
+  border: 2px solid #8a7a52;
+}
+a { color: #0033cc; }
+a:visited { color: #660099; }
+h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; color: #003366; }
+h2 { font-size: 20px; margin: 6px 0 10px; }
+h3 { font-size: 15px; border-bottom: 1px dotted #999; }
+
+/* ---------- Header ---------- */
+#header {
+  height: 90px;
+  background: linear-gradient(#3a6ea5, #0b3d75);
+  color: #fff;
+  position: relative;
+}
+#logo {
+  position: absolute;
+  left: 15px;
+  top: 12px;
+  font: italic bold 30px Georgia, serif;
+  color: #ffd700;
+  text-shadow: 2px 2px 0 #000;
+  text-decoration: none;
+}
+#logo small {
+  display: block;
+  font: normal 11px Verdana, sans-serif;
+  color: #cfe3ff;
+  text-shadow: none;
+}
+#header-contact {
+  position: absolute;
+  right: 15px;
+  top: 18px;
+  text-align: right;
+  font-size: 10px;
+  line-height: 1.6;
+}
+#header-contact a { color: #fff; }
+
+/* ---------- Navigation ---------- */
+#nav {
+  background: linear-gradient(#ffb347, #e67e00);
+  border-top: 1px solid #fff;
+  border-bottom: 3px solid #a35900;
+  padding: 0 4px;
+  height: 28px;
+}
+#nav a {
+  float: left;
+  display: block;
+  padding: 0 14px;
+  line-height: 28px;
+  color: #fff;
+  font-weight: bold;
+  font-size: 11px;
+  text-decoration: none;
+  text-transform: uppercase;
+  border-right: 1px solid #ffcf8a;
+}
+#nav a:hover, #nav a.active { background: #b35f00; }
+
+/* ---------- News ticker ---------- */
+#ticker {
+  background: #ffff99;
+  border-bottom: 1px solid #cccc00;
+  overflow: hidden;
+  white-space: nowrap;
+  font-size: 11px;
+  color: #990000;
+  padding: 3px 0;
+}
+#ticker span {
+  display: inline-block;
+  padding-left: 100%;
+  animation: ticker 28s linear infinite;
+}
+#ticker:hover span { animation-play-state: paused; }
+@keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+@media (prefers-reduced-motion: reduce) {
+  #ticker span { animation: none; padding-left: 8px; }
+}
+
+/* ---------- Layout ---------- */
+#columns { overflow: hidden; }
+#sidebar {
+  float: left;
+  width: 200px;
+  padding: 8px;
+  background: #f0f0f0;
+  border-right: 1px solid #ccc;
+  min-height: 600px;
+}
+#content {
+  float: left;
+  width: 708px; /* 956px inner wrapper - 217px sidebar - 30px padding - 1px spare */
+  padding: 10px 15px;
+}
+.box {
+  border: 1px solid #999;
+  margin-bottom: 10px;
+  background: #fff;
+}
+.box-title {
+  background: linear-gradient(#6b8fbf, #2d5a8e);
+  color: #fff;
+  font-weight: bold;
+  padding: 3px 6px;
+  font-size: 11px;
+}
+.box-body { padding: 6px; font-size: 10px; line-height: 1.4; }
+.hot { color: #cc0000; font-weight: bold; }
+.blink-ish { color: #ff0000; font-weight: bold; text-decoration: underline; }
+
+/* ---------- Banner (home) ---------- */
+#banner {
+  height: 180px;
+  background: #0b3d75 url("../assets/images/banner.jpg") center/cover no-repeat;
+  border: 3px double #ffd700;
+  margin-bottom: 10px;
+  position: relative;
+}
+#banner-text {
+  position: absolute;
+  left: 15px;
+  bottom: 15px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  padding: 8px 12px;
+  font: bold 22px Georgia, serif;
+}
+#banner-text span { display: block; font: 11px Verdana, sans-serif; color: #ffd700; }
+
+/* ---------- Search form ---------- */
+.search-form {
+  background: #ddeeff;
+  border: 1px solid #99bbdd;
+  padding: 6px;
+  margin-bottom: 10px;
+}
+.search-form input[type="text"], .search-form select {
+  font-size: 11px;
+  padding: 2px;
+  border: 1px solid #7f9db9;
+}
+.btn-old, .search-form button, form button {
+  background: linear-gradient(#fefefe, #ffcc33 50%, #f0a800 51%, #ffcc33);
+  border: 1px solid #996600;
+  border-radius: 3px;
+  color: #663300;
+  font: bold 11px Verdana, sans-serif;
+  padding: 3px 10px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+
+/* ---------- Listing rows ---------- */
+.listing-row {
+  width: 100%;
+  border-bottom: 1px dashed #bbb;
+  margin-bottom: 4px;
+}
+.listing-thumb { width: 160px; vertical-align: top; }
+.listing-thumb img, .prop-gallery img, .thumbs img { border: 1px solid #666; background: #ddd; display: block; }
+.listing-info { vertical-align: top; font-size: 11px; line-height: 1.6; }
+.listing-title { font-weight: bold; font-size: 11px; }
+.listing-price { color: #006600; font-weight: bold; font-size: 13px; }
+.listing-meta { color: #777; font-size: 10px; }
+.tag-sale { background: #ff0000; color: #fff; font-size: 9px; padding: 1px 3px; }
+.tag-rent { background: #009900; color: #fff; font-size: 9px; padding: 1px 3px; }
+.more-link { font-size: 10px; }
+.no-results { color: #990000; font-weight: bold; }
+#results-count { font-weight: bold; color: #003366; margin: 4px 0 8px; }
+
+/* Missing image fallback (shown until real photos are added) */
+img.img-missing {
+  background: #cfcfcf url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='20'%3E%3Ctext x='0' y='14' font-family='Verdana' font-size='10' fill='%23555'%3EImage not available%3C/text%3E%3C/svg%3E") center no-repeat;
+  min-height: 60px;
+}
+
+/* ---------- Property page ---------- */
+.prop-top { width: 100%; }
+.prop-gallery { vertical-align: top; width: 430px; }
+.thumbs { margin: 5px 0; overflow: hidden; }
+.thumbs a { float: left; margin-right: 5px; }
+.prop-side { vertical-align: top; }
+.prop-price { font: bold 18px Georgia, serif; color: #006600; margin-bottom: 8px; }
+.facts { border-collapse: collapse; font-size: 10px; width: 100%; }
+.facts td { border: 1px solid #aaa; }
+.facts td:first-child { background: #eef; font-weight: bold; width: 40%; }
+.prop-desc { font-size: 11px; line-height: 1.5; text-align: justify; }
+
+/* ---------- Forms ---------- */
+.old-form table td { padding: 3px; font-size: 11px; vertical-align: top; }
+.old-form input[type="text"], .old-form input[type="email"], .old-form textarea, .old-form select {
+  font: 11px Verdana, sans-serif;
+  border: 1px solid #7f9db9;
+  width: 260px;
+}
+.old-form textarea { height: 90px; }
+.form-errors {
+  display: none;
+  background: #ffe0e0;
+  border: 2px solid #ff0000;
+  color: #cc0000;
+  padding: 6px;
+  margin-bottom: 8px;
+}
+.form-success {
+  display: none;
+  background: #e0ffe0;
+  border: 2px solid #00aa00;
+  color: #006600;
+  padding: 10px;
+  font-weight: bold;
+}
+.form-success small { font-weight: normal; color: #333; }
+
+/* ---------- Footer ---------- */
+#footer {
+  clear: both;
+  background: #333;
+  color: #ccc;
+  font-size: 10px;
+  padding: 10px;
+  text-align: center;
+  line-height: 1.8;
+}
+#footer a { color: #ffcc00; }
+#footer select { font-size: 10px; }
