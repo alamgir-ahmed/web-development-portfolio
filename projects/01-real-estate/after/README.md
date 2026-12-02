@@ -5,6 +5,7 @@
 **Status:** in development (Phase 4). Done so far:
 - Step 4.1: project setup, design system and site layout
 - Step 4.2: listing data and photos
+- Step 4.3: Properties page, with search, filters, sorting, pagination, currency and unit switchers, and saved homes
 
 ## Tech Stack
 | Area | Choice |
@@ -39,6 +40,27 @@ To validate the data (unique IDs and slugs, agents, currencies, map locations, p
 ```bash
 cd projects/01-real-estate
 node tests/check_after_data.ts
+```
+
+## Properties Search
+- **Filters:** keyword, buy/rent, country, property type, price, bedrooms, bathrooms, size and tenure.
+- **Results:** active filters appear as removable chips; sort, grid/list view and pagination.
+- **Shareable links:** filters are stored in the URL, so results can be bookmarked or shared, and the browser's Back button works. Prices are stored in US dollars and sizes in square feet, so a shared link gives the same results in any currency or unit.
+- **Preferences:** the currency (local, USD, EUR, MYR, THB, MXN, NZD) and area unit (sq ft or m²) are remembered in the browser (`localStorage`). Rates are fixed demo values (`lib/money.ts`).
+- **Saved homes:** kept in the browser only; nothing is sent to a server.
+
+Search logic is in `lib/filters.ts`. It is made of pure functions, so it can be unit-tested without a browser.
+
+## Tests
+Run from `projects/01-real-estate`:
+```bash
+node tests/check_after_data.ts          # data integrity
+node tests/test_after_filters.ts        # search, currency and unit logic (unit tests)
+
+# Browser tests (need Python + Playwright, and the site running: npm run build && npm start)
+node tests/expected_after_results.ts > expected.json
+python3 tests/test_after_step1.py http://localhost:3000 ./screenshots
+python3 tests/test_after_step3.py http://localhost:3000 ./screenshots expected.json
 ```
 
 ## Run Locally

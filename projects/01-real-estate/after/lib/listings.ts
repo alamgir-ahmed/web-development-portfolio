@@ -1,4 +1,4 @@
-import type { CountrySlug, Listing, ListingStatus } from "@/lib/types";
+import type { CountrySlug, Listing, ListingStatus } from "./types.ts";
 
 /*
  * Fictional listings for the Kestrel & Key Global Homes portfolio project.

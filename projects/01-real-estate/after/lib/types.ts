@@ -1,4 +1,4 @@
-import type { PhotoKey } from "@/lib/photo-credits";
+import type { PhotoKey } from "./photo-credits.ts";
 
 export type CurrencyCode = "USD" | "MYR" | "THB" | "EUR" | "MXN" | "NZD";
 export type CountrySlug = "malaysia" | "thailand" | "portugal" | "mexico" | "new-zealand";

@@ -4,6 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Logo } from "@/components/Logo";
+import { PreferenceControls } from "@/components/PreferenceControls";
+import { useSavedIds } from "@/lib/saved";
 import { mainNav, savedNav } from "@/lib/site";
 
 function isActive(pathname: string, href: string) {
@@ -13,6 +15,7 @@ function isActive(pathname: string, href: string) {
 /** Sticky site header with desktop navigation and an accessible mobile menu. */
 export function SiteHeader() {
   const pathname = usePathname();
+  const savedCount = useSavedIds().length;
   const [open, setOpen] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -67,6 +70,9 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <div className="hidden xl:block">
+            <PreferenceControls idPrefix="header" />
+          </div>
           <Link
             href={savedNav.href}
             className="hidden items-center gap-2 rounded-full border border-line px-4 py-2 text-sm font-semibold text-ink transition-colors hover:border-terracotta hover:text-terracotta sm:inline-flex"
@@ -76,6 +82,12 @@ export function SiteHeader() {
               <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" strokeLinejoin="round" />
             </svg>
             {savedNav.label}
+            {savedCount > 0 && (
+              <span className="rounded-full bg-terracotta px-2 py-0.5 text-xs font-bold text-white">
+                {savedCount}
+                <span className="sr-only"> saved {savedCount === 1 ? "home" : "homes"}</span>
+              </span>
+            )}
           </Link>
 
           <button
@@ -113,6 +125,9 @@ export function SiteHeader() {
                 </li>
               ))}
             </ul>
+            <div className="mt-4 border-t border-line pt-4">
+              <PreferenceControls idPrefix="mobile" stacked />
+            </div>
           </nav>
         </div>
       )}

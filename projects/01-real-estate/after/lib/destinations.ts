@@ -1,4 +1,4 @@
-import type { CountrySlug, Destination } from "@/lib/types";
+import type { CountrySlug, Destination } from "./types.ts";
 
 export const destinations: Destination[] = [
   {

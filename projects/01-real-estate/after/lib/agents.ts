@@ -1,4 +1,4 @@
-import type { Agent } from "@/lib/types";
+import type { Agent } from "./types.ts";
 
 /** Fictional agents. Shown with initials only, no photos of real people. */
 export const agents: Agent[] = [
