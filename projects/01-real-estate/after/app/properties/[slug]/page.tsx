@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { Area } from "@/components/Area";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { EnquiryForm } from "@/components/EnquiryForm";
-import { LeafletMap } from "@/components/map/LeafletMap";
+import { LazyMap } from "@/components/map/LazyMap";
 import { Price } from "@/components/Price";
 import { PropertyCard } from "@/components/PropertyCard";
 import { CostEstimator } from "@/components/property/CostEstimator";
@@ -164,7 +164,7 @@ export default async function PropertyPage({ params }: Params) {
               ))}
             </ul>
             <div className="mt-6">
-              <LeafletMap
+              <LazyMap
                 mode="area"
                 points={[{ lat: listing.location[0], lng: listing.location[1], label: `${listing.city} (approximate area)` }]}
                 label={`Map showing the approximate area of ${listing.city}, ${country}`}

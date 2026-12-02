@@ -111,11 +111,14 @@ with sync_playwright() as p:
     page.select_option("#header-currency", "LOCAL")
 
     # Map
-    page.locator("[data-testid=leaflet-map]").scroll_into_view_if_needed()
+    # The map is lazy-loaded: scroll its section into view, then wait for Leaflet.
+    page.locator("#area-heading").scroll_into_view_if_needed()
+    page.mouse.wheel(0, 600)
     page.wait_for_selector("[data-testid=leaflet-map].leaflet-container", timeout=10000)
     check("Map: Leaflet initialises with an accessible label", "approximate area of Foz do Douro" in page.get_attribute("[data-testid=leaflet-map]", "aria-label"))
     check("Map: approximate-area circle drawn", page.locator("[data-testid=leaflet-map] path.leaflet-interactive").count() == 1)
     check("Map: OpenStreetMap attribution shown", "OpenStreetMap" in page.inner_text(".leaflet-control-attribution"))
+    check("Map: Leaflet is lazy-loaded (not in the initial HTML)", "leaflet" not in page.request.get(P).text().lower())
 
     # Similar homes and rentals
     check("Property: 3 similar homes", page.locator("section:has(#similar-heading) article").count() == 3)
@@ -147,7 +150,8 @@ with sync_playwright() as p:
     api = resp_info.value
     body = api.json()
     check("Form: valid enquiry accepted by the server (200)", api.status == 200 and body["ok"] and re.match(r"KK-ENQ-[0-9A-F]{6}$", body["reference"]), json.dumps(body))
-    status = page.locator("aside [role=status]")
+    status = page.locator("aside [role=status]:has-text('Reference')")
+    status.wait_for(timeout=5000)
     check("Form: success message shows reference and demo notice", body["reference"] in status.inner_text() and "Demo only" in status.inner_text())
 
     # ---------- Enquiry API (direct) ----------
@@ -170,7 +174,12 @@ with sync_playwright() as p:
     page.fill("main textarea[name=message]", "Which destination suits a family moving in 2027?")
     with page.expect_response("**/api/enquiry"):
         page.click("main button[type=submit]")
-    check("Contact: general enquiry succeeds", "your enquiry was received" in page.inner_text("main"))
+    try:
+        page.locator("main [role=status]:has-text('your enquiry was received')").wait_for(timeout=5000)
+        contact_ok = True
+    except Exception:
+        contact_ok = False
+    check("Contact: general enquiry succeeds", contact_ok, page.inner_text("main")[:200])
 
     # ---------- Saved homes ----------
     page.goto(BASE + "/saved")
@@ -197,8 +206,8 @@ with sync_playwright() as p:
     ext = page.locator("section a[href^='https://thailand.go.th']")
     check("Destination: external sources open safely in a new tab", ext.get_attribute("target") == "_blank" and "noopener" in ext.get_attribute("rel"))
     check("Destination: lists its 4 homes", page.locator("section:has(#homes-heading) article").count() == 4)
-    page.locator("[data-testid=leaflet-map]").scroll_into_view_if_needed()
-    page.wait_for_selector("[data-testid=leaflet-map].leaflet-container")
+    page.locator("text=Where our homes are").scroll_into_view_if_needed()
+    page.wait_for_selector("[data-testid=leaflet-map].leaflet-container", timeout=10000)
     check("Destination: map shows one marker per home", page.locator("[data-testid=leaflet-map] path.leaflet-interactive").count() == 4)
     page.locator("[data-testid=leaflet-map] path.leaflet-interactive >> nth=0").click(force=True)
     check("Destination: marker popup links to the listing", page.locator(".leaflet-popup a[href^='/properties/']").count() == 1)
@@ -223,7 +232,7 @@ with sync_playwright() as p:
     nojs.select_option("#hero-country", "mexico")
     nojs.click("form[role=search] button[type=submit]")
     nojs.wait_for_url(re.compile(r"/properties\?"))
-    check("Home search works without JavaScript (plain form)", "country=mexico" in nojs.url and nojs.locator("article").count() >= 9)
+    check("Search works without JavaScript: server returns the 3 Mexican homes", "country=mexico" in nojs.url and nojs.locator("article").count() == 3 and "3 homes found" in nojs.inner_text("main"))
     nojs.close()
 
     check("No JavaScript errors on any page", not errors, " | ".join(errors[:3]))

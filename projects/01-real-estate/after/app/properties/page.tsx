@@ -1,8 +1,5 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import { PropertiesExplorer } from "@/components/properties/PropertiesExplorer";
-import { ResultsList } from "@/components/properties/ResultsList";
-import { defaultFilters, paginate, searchListings } from "@/lib/filters";
 import { listings } from "@/lib/listings";
 
 export const metadata: Metadata = {
@@ -11,10 +8,13 @@ export const metadata: Metadata = {
     "Search homes for sale and rent in Malaysia, Thailand, Portugal, Mexico and New Zealand. Filter by price, size, bedrooms and tenure, in your own currency.",
 };
 
-export default function PropertiesPage() {
-  // Shown in the initial HTML (good for search engines and slow connections)
-  // until the interactive search has loaded in the browser.
-  const firstPage = paginate(searchListings(listings, defaultFilters), 1).items;
+/*
+ * Rendered on the server for each request (it reads the URL's search parameters),
+ * so the HTML already contains the filtered results. The browser then takes over
+ * without replacing that HTML, which keeps the first photos fast to appear.
+ */
+export default async function PropertiesPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  await searchParams;
 
   return (
     <div className="mx-auto max-w-site px-5 pb-8 pt-10 sm:px-8 lg:pt-14">
@@ -25,18 +25,7 @@ export default function PropertiesPage() {
         currency.
       </p>
 
-      <Suspense
-        fallback={
-          <div className="mt-8">
-            <p className="border-b border-line pb-4 font-semibold">{listings.length} homes found</p>
-            <div className="mt-6">
-              <ResultsList listings={firstPage} />
-            </div>
-          </div>
-        }
-      >
-        <PropertiesExplorer listings={listings} />
-      </Suspense>
+      <PropertiesExplorer listings={listings} />
     </div>
   );
 }

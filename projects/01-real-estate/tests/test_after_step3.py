@@ -20,7 +20,8 @@ def headlines(page):
 
 
 def wait_results(page):
-    page.wait_for_function("() => document.querySelector('[aria-live=polite]')")
+    page.locator("[aria-live=polite]").wait_for(state="visible")
+    page.wait_for_load_state("load")
 
 
 with sync_playwright() as p:

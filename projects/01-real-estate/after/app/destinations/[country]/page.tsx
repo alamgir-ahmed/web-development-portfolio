@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { BuyerRulesPanel } from "@/components/BuyerRulesPanel";
-import { LeafletMap } from "@/components/map/LeafletMap";
+import { LazyMap } from "@/components/map/LazyMap";
 import { ResultsList } from "@/components/properties/ResultsList";
 import { destinations, getDestination } from "@/lib/destinations";
 import { sortListings } from "@/lib/filters";
@@ -69,7 +69,7 @@ export default async function DestinationPage({ params }: Params) {
             <h2 className="text-2xl sm:text-3xl">Where our homes are</h2>
             <p className="mt-2 text-slate">Each dot marks the general area of a listing. Select a dot to open it.</p>
             <div className="mt-5">
-              <LeafletMap
+              <LazyMap
                 mode="markers"
                 className="h-96"
                 points={homes.map((h) => ({ lat: h.location[0], lng: h.location[1], label: h.headline, href: `/properties/${h.slug}` }))}
