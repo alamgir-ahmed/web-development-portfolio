@@ -5,7 +5,8 @@
 | | Link |
 |---|---|
 | BEFORE (live) | https://web-development-portfolio-gamma.vercel.app/ |
-| AFTER (live) | Deployment in progress |
+| AFTER (live) | https://after-delta.vercel.app/ |
+| Case study page | In the portfolio site ([`portfolio/`](../../portfolio)); its deployment is pending |
 | BEFORE source | [`before/`](before) |
 | AFTER source | [`after/`](after) |
 
@@ -64,7 +65,13 @@ Next.js application ([`after/`](after)).
 No database, no paid services and no environment variables are required.
 
 ## 6. Testing
-All results below come from actual test runs on 2 December 2026.
+All results below come from actual test runs on 2–3 December 2026.
+
+These counts cover only this project's BEFORE and AFTER sites:
+- **BEFORE:** 42 checks.
+- **AFTER:** 247 checks.
+
+The portfolio website in `portfolio/` has its own separate suite of 147 checks, which is not included here.
 
 | Suite | Result |
 |---|---|
@@ -74,16 +81,31 @@ All results below come from actual test runs on 2 December 2026.
 | AFTER: validation, repayment formula, rules content (`tests/test_after_logic.ts`) | 18/18 |
 | AFTER: layout, navigation, mobile menu (`tests/test_after_step1.py`) | 28/28 |
 | AFTER: Properties search (`tests/test_after_step3.py`) | 56/56 |
-| AFTER: all pages, links, forms, API, SEO, accessibility (axe-core), layout (`tests/test_after_phase4.py`) | 92/92 |
+| AFTER: all pages, links, forms, API, SEO (including canonical URLs), accessibility (axe-core), layout (`tests/test_after_phase4.py`) | 94/94 |
+| **Total (BEFORE 42 + AFTER 247)** | **289/289** |
 
-**Lighthouse** (local production build, mobile), scored as Performance / Accessibility / Best Practices / SEO:
+**PageSpeed Insights on the live AFTER site** (2 Dec 2026, 16:47–16:50 UTC; Lighthouse 13.6.0 lab data). Scores are Performance / Accessibility / Best Practices / SEO.
 
-| Site | Scores |
-|---|---|
-| AFTER | 93–100 / 100 / 100 / 100 on Home, Properties, a property page, a destination, the Guide and Contact |
-| BEFORE | 75–100 / 92–98 / 92–96 / 60–63. SEO is partly lowered on purpose: `noindex` and no mobile viewport. |
+| Page | Mobile | Desktop | Report |
+|---|---|---|---|
+| Home | 98 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | [PSI](https://pagespeed.web.dev/analysis/https-after-delta-vercel-app/86z4v9ozxxtq4liif0z79y) |
+| Properties | 98 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | [PSI](https://pagespeed.web.dev/analysis/https-after-delta-vercel-app-properties/gk5q2y31zujklk6sqqikt7) |
+| Property (Porto townhouse) | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | [PSI](https://pagespeed.web.dev/analysis/https-after-delta-vercel-app-properties-porto-restored-townhouse-foz-do-douro/kx8b7nnchs73krps4smnng) |
 
-**Still to verify on the live site:** map tiles (blocked in the test environment), Lighthouse on the live URL, a real screen-reader pass and real phones.
+Notes on these results:
+- **Field data:** "No Data". The Chrome UX Report does not hold enough real-user visits for this site, so INP (a real-user metric) is not available.
+- **Home mobile Speed Index:** 4.1 s, which Google marks as needing improvement. It is the only metric outside the green range in these runs.
+- **Variation:** lab scores vary between runs.
+
+**BEFORE site** (local Lighthouse, mobile): 75–100 / 92–98 / 92–96 / 60–63. SEO is partly lowered on purpose: `noindex` and no mobile viewport.
+
+**Verified on the live site:**
+- map tiles;
+- every sitemap page;
+- filters, currency and units, saved homes, gallery, estimator and forms;
+- no sideways scrolling at 390 px.
+
+**Not yet tested:** a real screen reader and physical phones.
 
 ### Running the tests
 Requirements:
