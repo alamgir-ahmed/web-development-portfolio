@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+/*
+ * Kestrel & Key Global Homes — design tokens.
+ * Colours are checked against WCAG AA: text colours on Paper/Sand are >= 4.5:1,
+ * and white text on Terracotta (#A84A2F) and Sea (#2F6F73) is >= 5.7:1.
+ * Terracotta Light (#C2593A) is decorative only (it is 4.39:1 with white text).
+ */
+@theme {
+  --color-ink: #16213a;
+  --color-ink-soft: #2a3655;
+  --color-slate: #5b6472;
+  --color-paper: #fbf8f3;
+  --color-sand: #efe7da;
+  --color-sand-deep: #e2d6c3;
+  --color-terracotta: #a84a2f;
+  --color-terracotta-dark: #8c3d26;
+  --color-terracotta-light: #c2593a;
+  --color-sea: #2f6f73;
+  --color-line: #ddd3c4;
+
+  --font-display: "Fraunces Variable", Georgia, "Times New Roman", serif;
+  --font-sans: "Manrope Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --radius-card: 1rem;
+  --shadow-soft: 0 1px 2px rgb(22 33 58 / 0.06), 0 8px 24px rgb(22 33 58 / 0.08);
+  --container-site: 75rem; /* 1200px */
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  /* Clear, consistent keyboard focus for every interactive element. */
+  :focus-visible {
+    outline: 3px solid var(--color-sea);
+    outline-offset: 3px;
+    border-radius: 0.375rem;
+  }
+
+  ::selection {
+    background-color: var(--color-sand-deep);
+  }
+}
+
+/* Respect visitors who ask their system for less motion. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
