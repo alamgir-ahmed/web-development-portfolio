@@ -19,6 +19,8 @@ export const site = {
    * Use the clean profile URL (without tracking parameters).
    */
   upworkUrl: "https://www.upwork.com/freelancers/~0100ed592adb9b6084",
+  /** Public contact email, shown on the Contact page only. */
+  email: "alamgirahmed.designer@gmail.com",
   githubUrl: "https://github.com/alamgir-ahmed",
   repoUrl: "https://github.com/alamgir-ahmed/web-development-portfolio",
 };
