@@ -18,7 +18,7 @@ Website redesign case studies, built end to end: research, a deliberately outdat
 
 It is built with Next.js, TypeScript and Tailwind CSS. New projects are added as data, without changing the pages. See the [portfolio README](portfolio/README.md) for setup, testing and deployment.
 
-The portfolio site has its own, separate test suite in `portfolio/tests/`: 252 browser and accessibility checks plus 5 project-data tests. These are not part of Project 01's 289 checks, and the two counts should not be added together.
+The portfolio site has its own, separate test suite in `portfolio/tests/`: 257 browser and accessibility checks plus 5 project-data tests. These are not part of Project 01's 289 checks, and the two counts should not be added together.
 
 The portfolio site is live at https://portfolio-sigma-one-2gn0jugkzy.vercel.app/ (verified 3 December 2026).
 

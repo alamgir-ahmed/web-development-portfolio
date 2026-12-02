@@ -91,7 +91,7 @@ The images are not edited apart from cropping and resizing.
 - **Fonts:** Space Grotesk and Inter are under the SIL Open Font License.
 
 ## Testing
-**Latest result (3 December 2026, local production build, Phase 8.7, final): 252/252 browser checks passed in 2 separate runs, plus 5/5 project-data tests.**
+**Latest result (3 December 2026, local production build, navigation scroll fix): 257/257 browser checks passed, plus 5/5 project-data tests.**
 
 This suite tests only the portfolio website. It is separate from the 289 checks for Project 01's BEFORE and AFTER sites, which live in `projects/01-real-estate/tests/`. The two counts should not be added together.
 

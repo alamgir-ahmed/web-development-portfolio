@@ -156,6 +156,61 @@ with sync_playwright() as pw:
         check(f"375px: menu link '{label}' opens {href} and the menu closes", mob.url == BASE + href and m.get_attribute("aria-expanded") == "false")
     mob.context.close()
 
+    # 3b2. Scroll position after navigation (regression: pages used to open part-way down, because
+    #      the router's scroll to the new page was animated by html { scroll-behavior: smooth }).
+    NAVP = [("Home", "/"), ("Work", "/work"), ("About", "/about"), ("Contact", "/contact")]
+    bad = []
+    for start_label, start in NAVP:
+        for label, href in NAVP:
+            if href == start:
+                continue
+            for y in (0, 900):
+                page.goto(BASE + start, wait_until="networkidle")
+                page.evaluate(f"window.scrollTo({{top: {y}, behavior: 'instant'}})")
+                page.locator("nav[aria-label=Main] > ul").get_by_role("link", name=label, exact=True).click()
+                page.wait_for_url(BASE + href if href != "/" else BASE + "/")
+                page.wait_for_timeout(900)
+                sy = page.evaluate("Math.round(window.scrollY)")
+                if sy != 0:
+                    bad.append(f"{start}@{y}->{href}: {sy}")
+    check("nav: every page opens at the top (12 link pairs, from the top and scrolled down)", not bad, "; ".join(bad))
+    page.goto(BASE + "/", wait_until="networkidle")
+    page.evaluate("window.scrollTo({top: 1200, behavior: 'instant'})")
+    page.locator("nav[aria-label=Main] > ul").get_by_role("link", name="Work", exact=True).click()
+    page.wait_for_url(BASE + "/work")
+    page.wait_for_timeout(600)
+    page.go_back()
+    page.wait_for_url(BASE + "/")
+    page.wait_for_timeout(900)
+    back_y = page.evaluate("Math.round(window.scrollY)")
+    # The browser restores the scroll position itself. It lands about 458 px above where the page was
+    # left, both before and after the navigation fix; this check makes sure Back is not reset to the top.
+    check("nav: Back restores a scroll position near where the page was left (not the top)", 0 < back_y <= 1200 and 1200 - back_y <= 500, str(back_y))
+    check("CSS smooth scrolling kept for in-page links", page.evaluate("getComputedStyle(document.documentElement).scrollBehavior") == "smooth")
+    page.goto(BASE + CASE, wait_until="networkidle")
+    page.locator("nav[aria-label='On this page'] a[href='#testing']").click()
+    page.wait_for_timeout(1500)
+    top = page.evaluate("Math.round(document.getElementById('testing').getBoundingClientRect().top)")
+    # The section lands below the 64 px sticky header: scroll-padding-top (80 px) + the section's scroll-margin (96 px).
+    check("case study: contents link scrolls to its section (below the sticky header)", 64 <= top <= 200 and page.url.endswith("#testing"), f"top={top}, url={page.url}")
+    mobn = browser.new_context(viewport={"width": 375, "height": 800}, is_mobile=True, has_touch=True).new_page()
+    mbad = []
+    for label, href in [("Work", "/work"), ("About", "/about"), ("Contact", "/contact"), ("Home", "/")]:
+        mobn.evaluate("window.scrollTo({top: 700, behavior: 'instant'})") if mobn.url.startswith("http") else None
+        if not mobn.url.startswith("http"):
+            mobn.goto(BASE + "/", wait_until="networkidle")
+            mobn.evaluate("window.scrollTo({top: 700, behavior: 'instant'})")
+        mb = mobn.get_by_role("button", name="Menu")
+        mb.click()
+        mobn.locator(f"[id='{mb.get_attribute('aria-controls')}']").get_by_role("link", name=label, exact=True).click()
+        mobn.wait_for_url(BASE + href if href != "/" else BASE + "/")
+        mobn.wait_for_timeout(900)
+        sy = mobn.evaluate("Math.round(window.scrollY)")
+        if sy != 0:
+            mbad.append(f"->{href}: {sy}")
+    check("375px: mobile menu links open each page at the top", not mbad, "; ".join(mbad))
+    mobn.context.close()
+
     # 3c. Home Selected work and the Work page share one data source
     page.goto(BASE + "/", wait_until="networkidle")
     check("Home: 'View all projects' links to /work", page.get_by_role("link", name="View all projects").get_attribute("href") == "/work")
