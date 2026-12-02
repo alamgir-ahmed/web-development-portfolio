@@ -13,6 +13,9 @@ const DESKTOP = "Emulated desktop · custom throttling · Lighthouse 13.6.0";
 export const realEstate: Project = {
   slug: "kestrel-key-real-estate-redesign",
   number: "01",
+  published: true,
+  featured: 1,
+  category: "Website redesign",
   title: "Kestrel & Key Global Homes",
   tagline: "Real estate website redesign: from a dated property site to a fast, accessible search experience for international buyers.",
   sector: "International real estate",

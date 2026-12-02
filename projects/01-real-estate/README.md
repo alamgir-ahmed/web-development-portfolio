@@ -71,7 +71,7 @@ These counts cover only this project's BEFORE and AFTER sites:
 - **BEFORE:** 42 checks.
 - **AFTER:** 247 checks.
 
-The portfolio website in `portfolio/` has its own separate suite of 147 checks, which is not included here.
+The portfolio website in `portfolio/` has its own separate test suite (252 browser checks plus 5 data tests), which is not included here.
 
 | Suite | Result |
 |---|---|

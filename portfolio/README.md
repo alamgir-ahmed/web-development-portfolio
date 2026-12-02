@@ -1,6 +1,6 @@
 # Alamgir Ahmed — Web Development Portfolio (site)
 
-The central portfolio website: a home page with the project gallery, one case-study page per project, an About page and a custom 404 page.
+The central portfolio website: a home page with selected work, a Work page listing every published project, one case-study page per project, About and Contact pages, and a custom 404 page.
 
 > Every case study is a **self-initiated conceptual project**. The businesses, listings and people in them are fictional.
 
@@ -14,22 +14,30 @@ The central portfolio website: a home page with the project gallery, one case-st
 ```
 portfolio/
 ├── app/
-│   ├── page.tsx                  Home: introduction, project gallery, skills, process
+│   ├── page.tsx                  Home: hero, what I build, selected work, skills, how I work, what you can expect, contact CTA
+│   ├── work/page.tsx             Work: every published project (category filter appears with 2+ categories)
 │   ├── projects/[slug]/page.tsx  Case-study page (one per project, generated from data)
 │   ├── about/page.tsx            About
+│   ├── contact/page.tsx          Contact: Upwork and GitHub
 │   ├── not-found.tsx             404 page
 │   ├── sitemap.ts, robots.ts, icon.svg, opengraph-image.jpg
 │   └── globals.css               Design tokens
-├── components/                   Header, footer, project card, comparison slider, PageSpeed section…
+├── components/                   Header and mobile menu, footer, page header, project and Work cards,
+│                                 comparison slider, case-study contents list, PageSpeed section…
 ├── lib/
 │   ├── site.ts                   Name, links and the Upwork profile URL
-│   ├── profile.ts                Skills, process and working principles
-│   ├── projects.ts               List of projects
+│   ├── profile.ts                About content: introduction, skills with evidence labels, timeline, approach, learning
+│   ├── home.ts                   Home page text (hero, services, approach, expectations)
+│   ├── projects.ts               Project list and helpers (published, featured, categories)
+│   ├── nav.ts                    Main navigation (header, mobile menu, footer)
 │   ├── projects/real-estate.ts   Project 01 content
 │   ├── types.ts                  The Project type every case study follows
 │   └── assets.ts                 Image list (file names and sizes)
 ├── public/projects/01-real-estate/   WebP screenshots for Project 01
-└── tests/test_portfolio.py       Browser tests
+├── public/about/                 About portrait (crop of the owner's photo, 400 and 560 px WebP)
+└── tests/
+    ├── test_portfolio.py         Browser tests (Playwright + axe-core)
+    └── projects-data.test.ts     Project data rules (Node's built-in test runner)
 ```
 
 ## Run locally
@@ -42,10 +50,10 @@ npm run dev        # development server on http://localhost:3000
 npm run build && npm start   # production build
 ```
 
-Quality checks: `npm run typecheck` and `npm run lint`.
+Quality checks: `npm run typecheck`, `npm run lint` and `npm run test:data` (the data test needs Node.js 22.6 or newer).
 
 ## Settings
-- **Upwork link:** `upworkUrl` in `lib/site.ts` holds the clean profile URL. It is used by the header, home page, About page, case-study page and footer. Set it to an empty string to hide every Upwork button.
+- **Upwork link:** `upworkUrl` in `lib/site.ts` holds the clean profile URL. It is used by the Contact page, About page, case-study page and footer. It is deliberately not in the header. Set it to an empty string to hide every Upwork button.
 - **Site address:** canonical URLs, the sitemap and Open Graph tags use the following, in this order:
   1. `NEXT_PUBLIC_SITE_URL`, if it is set.
   2. Otherwise, Vercel's production domain (`VERCEL_PROJECT_PRODUCTION_URL`), added automatically on Vercel.
@@ -58,9 +66,13 @@ Quality checks: `npm run typecheck` and `npm run lint`.
 2. Add one entry per image to `lib/assets.ts`. Each entry gives the file name, width and height for every size.
 3. Create `lib/projects/<name>.ts` that exports a `Project` object. Use `lib/projects/real-estate.ts` as the template; TypeScript reports any missing field.
 4. Add the project to the list in `lib/projects.ts`. Put the newest project first.
+5. In the project file, set:
+   - `published: true` to show it (`false` keeps it as a hidden draft);
+   - `featured: 1`, `2` or `3` to also show it in Home's Selected work, in that order (leave it out to show it on the Work page only);
+   - `category`, e.g. `"Website redesign"`. The Work page shows a category filter once published projects use two or more categories.
 
 These update automatically:
-- the home-page gallery card;
+- the Work page and, for featured projects, Home's Selected work;
 - the case-study page;
 - the About page list;
 - the sitemap;
@@ -79,7 +91,7 @@ The images are not edited apart from cropping and resizing.
 - **Fonts:** Space Grotesk and Inter are under the SIL Open Font License.
 
 ## Testing
-**Latest result (3 December 2026, local production build): 147/147 checks passed in 3 separate runs.**
+**Latest result (3 December 2026, local production build, Phase 8.7, final): 252/252 browser checks passed in 2 separate runs, plus 5/5 project-data tests.**
 
 This suite tests only the portfolio website. It is separate from the 289 checks for Project 01's BEFORE and AFTER sites, which live in `projects/01-real-estate/tests/`. The two counts should not be added together.
 
@@ -87,12 +99,18 @@ This suite tests only the portfolio website. It is separate from the 289 checks 
 npm run build && npm start              # in one terminal (port 3000)
 pip install playwright                  # one-time setup
 python3 tests/test_portfolio.py http://localhost:3000 node_modules/axe-core/axe.min.js
+npm run test:data                       # project data rules (no browser needed)
 ```
 The tests cover:
 - every page: status, title, H1, description, canonical URL, Open Graph image, images and alt text;
 - internal links and anchors;
-- the skip link and the 404 page;
-- the comparison slider (keyboard, buttons, click, page switching, side-by-side view);
+- navigation: desktop links and current-page marker, the mobile Menu (open, Escape, focus return, links);
+- Home's Selected work, the Work page gallery and the Contact options;
+- the About page: portrait, confirmed timeline, honest skill labels, no invented claims, structured data;
+- Upwork links (clean URL, never in the header), no Upwork statistics and no email address on any page;
+- the footer, the case-study breadcrumb, contents highlighting, closing CTA and More work link;
+- the skip link and the 404 page (including axe);
+- the comparison slider (keyboard, buttons, click, a real mouse drag, page switching, side-by-side view);
 - the PageSpeed section;
 - no sideways scrolling at 375, 768, 1024 and 1440 px;
 - axe-core accessibility checks on desktop and mobile;

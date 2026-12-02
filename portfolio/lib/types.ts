@@ -63,6 +63,12 @@ export type TestSuite = { name: string; checks: string };
 export type Project = {
   slug: string;
   number: string;
+  /** false hides the project everywhere (pages, gallery, sitemap). Use it for drafts. */
+  published: boolean;
+  /** Position in Home's "Selected work" (1 = first). Leave it out to show the project on /work only. */
+  featured?: number;
+  /** The gallery category, e.g. "Website redesign". The /work filter appears once there are two or more. */
+  category: string;
   title: string;
   tagline: string;
   sector: string;

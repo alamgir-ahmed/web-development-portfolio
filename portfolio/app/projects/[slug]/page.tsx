@@ -4,8 +4,10 @@ import { ComparisonViewer } from "@/components/ComparisonViewer";
 import { Img } from "@/components/Img";
 import { DataKinds, PsiReportCard } from "@/components/Psi";
 import { Section } from "@/components/Section";
-import { ArrowUpRight, Check, Github, MapPin } from "@/components/icons";
-import { getProject, projects, projectPath } from "@/lib/projects";
+import { TocNav } from "@/components/TocNav";
+import Link from "next/link";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Github, MapPin } from "@/components/icons";
+import { getProject, publishedProjects, projectPath } from "@/lib/projects";
 import { hasUpwork, site } from "@/lib/site";
 import type { Project, Shot } from "@/lib/types";
 import { variants } from "@/lib/image";
@@ -13,7 +15,7 @@ import { variants } from "@/lib/image";
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return projects.map((p) => ({ slug: p.slug }));
+  return publishedProjects.map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
@@ -77,16 +79,26 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
   const p = getProject((await params).slug);
   if (!p) notFound();
   const psiMobilePerf = p.psi.reports.map((r) => r.mobile.scores.performance);
+  const others = publishedProjects.filter((o) => o.slug !== p.slug).slice(0, 2);
 
   return (
     <article>
       {/* Hero */}
-      <header className="border-b border-line">
-        <div className="container-page py-14 md:py-20">
+      <header className="relative overflow-hidden border-b border-line">
+        <div aria-hidden className="grid-bg pointer-events-none absolute inset-0" />
+        <div aria-hidden className="hero-glow pointer-events-none absolute inset-0" />
+        <div className="container-page relative py-12 md:py-20">
+          <nav aria-label="Breadcrumb" className="mb-8 text-sm">
+            <ol className="flex flex-wrap items-center gap-2 text-muted">
+              <li><Link href="/work" className="inline-flex items-center gap-1.5 hover:text-fg"><ArrowLeft /> All work</Link></li>
+              <li aria-hidden>/</li>
+              <li aria-current="page" className="text-fg">Case study {p.number}</li>
+            </ol>
+          </nav>
           <p className="font-mono text-sm text-muted">
-            <span className="text-accent">Case study {p.number}</span> · {p.sector} · {p.year}
+            <span className="text-accent">Case study {p.number}</span> · {p.category} · {p.sector} · {p.year}
           </p>
-          <h1 className="mt-4 max-w-4xl text-4xl font-semibold leading-[1.05] md:text-6xl">{p.title}</h1>
+          <h1 className="mt-4 max-w-4xl text-4xl font-semibold leading-[1.04] md:text-6xl lg:text-7xl">{p.title}</h1>
           <p className="mt-5 max-w-3xl text-xl text-muted">{p.tagline}</p>
 
           <p className="mt-6 max-w-3xl rounded-xl border border-field/40 bg-field/[0.07] p-4 text-[15px] text-fg">
@@ -103,7 +115,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
               ["Stack", p.stack],
               ["Results", `${p.testing.total.replace(" passed", "")} automated checks · PSI mobile Performance ${Math.min(...psiMobilePerf)}–${Math.max(...psiMobilePerf)}`],
             ].map(([k, v]) => (
-              <div key={k} className="bg-ink p-5">
+              <div key={k} className="bg-ink/90 p-5">
                 <dt className="font-mono text-xs uppercase tracking-wider text-muted">{k}</dt>
                 <dd className="mt-2 text-[15px]">{v}</dd>
               </div>
@@ -113,19 +125,8 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
       </header>
 
       <div className="container-page lg:grid lg:grid-cols-[13rem_1fr] lg:gap-12">
-        {/* Contents */}
-        <nav aria-label="On this page" className="hidden lg:block">
-          <div className="sticky top-24 py-14">
-            <p className="font-mono text-xs uppercase tracking-wider text-muted">On this page</p>
-            <ol className="mt-4 space-y-1.5 border-l border-line text-sm">
-              {toc.map(([id, label]) => (
-                <li key={id}>
-                  <a href={`#${id}`} className="-ml-px block border-l border-transparent py-0.5 pl-4 text-muted hover:border-accent hover:text-fg">{label}</a>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </nav>
+        {/* Contents (highlights the section being read) */}
+        <TocNav items={toc} />
 
         <div className="min-w-0">
           <Section
@@ -422,15 +423,55 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
               </dl>
               <p className="mt-6 text-sm text-muted">Both sites are labelled as fictional on every page. Each site folder in the repository has its own README with setup steps.</p>
             </div>
-            {hasUpwork && (
-              <div className="mt-6 flex flex-col items-start gap-4 rounded-2xl border border-accent/40 bg-accent/[0.06] p-6 sm:flex-row sm:items-center sm:justify-between">
-                <p className="text-lg">Want a redesign like this for your own website?</p>
-                <a href={site.upworkUrl} className="shrink-0 rounded-full bg-accent px-5 py-3 font-medium text-accent-ink hover:opacity-90" rel="noopener">Hire me on Upwork</a>
+            <div className="relative mt-6 overflow-hidden rounded-2xl border border-line-strong bg-panel p-6 sm:p-8">
+              <div aria-hidden className="cta-glow pointer-events-none absolute inset-0" />
+              <div className="relative flex flex-col items-start gap-5 md:flex-row md:items-center md:justify-between">
+                <div>
+                  <p className="font-display text-2xl font-semibold">Want a redesign like this for your own website?</p>
+                  <p className="mt-2 text-muted">
+                    Tell me about your project
+                    {hasUpwork && (
+                      <>
+                        , or{" "}
+                        <a href={site.upworkUrl} className="text-fg underline decoration-line-strong decoration-2 underline-offset-4 hover:decoration-accent" rel="noopener">message me on Upwork</a>
+                      </>
+                    )}
+                    .
+                  </p>
+                </div>
+                <Link href="/contact" className="inline-flex shrink-0 items-center gap-2 rounded-full bg-accent px-6 py-3.5 font-medium text-accent-ink hover:opacity-90">
+                  Start a project <ArrowRight />
+                </Link>
               </div>
-            )}
+            </div>
           </Section>
         </div>
       </div>
+
+      {/* More work: other published projects, or a link to the Work page while there is only one. */}
+      <nav aria-labelledby="more-work-title" className="container-page mt-4">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-line pt-8">
+          <h2 id="more-work-title" className="text-xl font-semibold md:text-2xl">{others.length ? "More case studies" : "More work"}</h2>
+          <Link href="/work" className="group inline-flex items-center gap-2 font-medium underline decoration-line-strong decoration-2 underline-offset-4 hover:decoration-accent">
+            View all projects <ArrowRight className="transition-transform group-hover:translate-x-1 motion-reduce:transition-none" />
+          </Link>
+        </div>
+        {others.length > 0 && (
+          <ul className="mt-8 grid gap-5 md:grid-cols-2">
+            {others.map((o) => (
+              <li key={o.slug}>
+                <Link href={projectPath(o)} className="card group flex items-center gap-5 p-4 transition-colors hover:border-line-strong">
+                  <div className="w-36 shrink-0 sm:w-44"><Img shot={o.cover.after} sizes="176px" /></div>
+                  <div>
+                    <p className="font-mono text-xs text-muted"><span className="text-accent">{o.number}</span> · {o.category}</p>
+                    <p className="mt-1 text-lg font-semibold">{o.title}</p>
+                  </div>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
+      </nav>
     </article>
   );
 }

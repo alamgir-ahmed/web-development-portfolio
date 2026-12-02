@@ -34,10 +34,12 @@ export function CompareSlider({ item }: { item: Comparison }) {
         onPointerMove={(e) => dragging.current && fromPointer(e.clientX)}
         onPointerUp={() => (dragging.current = false)}
         onPointerCancel={() => (dragging.current = false)}
+        // Stops the browser's native image drag, which would otherwise cancel the pointer drag on desktop.
+        onDragStart={(e) => e.preventDefault()}
       >
-        <Img shot={item.after.shot} sizes={SIZES} className="block h-auto w-full" decorative />
+        <Img shot={item.after.shot} sizes={SIZES} className="block h-auto w-full" decorative draggable={false} />
         <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}>
-          <Img shot={item.before.shot} sizes={SIZES} className="block h-auto w-full" decorative />
+          <Img shot={item.before.shot} sizes={SIZES} className="block h-auto w-full" decorative draggable={false} />
         </div>
 
         <span className="pointer-events-none absolute left-3 top-3 rounded-full bg-black/75 px-3 py-1 font-mono text-xs font-semibold tracking-wider text-before">BEFORE</span>

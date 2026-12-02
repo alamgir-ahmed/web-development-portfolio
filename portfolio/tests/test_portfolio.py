@@ -16,7 +16,7 @@ from playwright.sync_api import sync_playwright
 BASE = sys.argv[1].rstrip("/") if len(sys.argv) > 1 else "http://localhost:3000"
 AXE = open(sys.argv[2] if len(sys.argv) > 2 else "node_modules/axe-core/axe.min.js").read()
 CASE = "/projects/kestrel-key-real-estate-redesign"
-PAGES = {"/": "/", "/about": "/about", CASE: CASE}
+PAGES = {"/": "/", "/work": "/work", "/about": "/about", "/contact": "/contact", CASE: CASE}
 WIDTHS = [375, 768, 1024, 1440]
 
 results = []
@@ -99,20 +99,117 @@ with sync_playwright() as pw:
     for h in sorted(external_links):
         print("   ", h)
 
-    # 3. Upwork profile links: present on every page, all pointing to the same clean profile URL
+    # 3. Upwork profile links: a secondary option (footer everywhere, plus Contact, About and case-study CTAs),
+    #    never in the header, and always the same clean profile URL
     UPWORK = "https://www.upwork.com/freelancers/~0100ed592adb9b6084"
-    expected = {"/": 4, "/about": 3, CASE: 3}  # header + footer everywhere; plus home hero + closing CTA, About CTA, case-study CTA
+    expected = {"/": 1, "/work": 1, "/about": 1, "/contact": 2, CASE: 2}
     for path, n in expected.items():
         page.goto(BASE + path, wait_until="networkidle")
         hrefs = page.evaluate("[...document.querySelectorAll('a[href*=\\'upwork.com\\']')].map(a => a.href)")
         check(f"{path}: {n} Upwork links", len(hrefs) == n, str(len(hrefs)))
         check(f"{path}: every Upwork link is the clean profile URL", hrefs and all(h == UPWORK for h in hrefs), str(set(hrefs)))
-        visible = page.locator("a[href*='upwork.com']").filter(visible=True).count()
-        check(f"{path}: Upwork links visible at 1440px", visible == n, str(visible))
-    mob = browser.new_context(viewport={"width": 375, "height": 800}).new_page()
+        check(f"{path}: no Upwork link in the header", page.locator("header a[href*='upwork.com']").count() == 0)
+        body = page.locator("body").inner_text()
+        stats = [w for w in ["Top Rated", "Job Success", "earned", "hours worked", "jobs completed", "100+ clients"] if w.lower() in body.lower()]
+        check(f"{path}: no Upwork statistics shown", not stats, ", ".join(stats))
+        check(f"{path}: no email address shown", "@" not in re.sub(r"@(media|import)", "", body) and page.locator("a[href^='mailto:']").count() == 0)
+
+    # 3a. Footer: page links, profiles, disclosure, copyright
+    page.goto(BASE + "/", wait_until="networkidle")
+    ft = page.locator("footer")
+    check("Footer: links to Home, Work, About and Contact", [a.inner_text().strip() for a in ft.locator("nav[aria-label=Footer] a").all()] == ["Home", "Work", "About", "Contact"])
+    check("Footer: GitHub and Upwork profile links", ft.locator("a[href='https://github.com/alamgir-ahmed']").count() == 1 and ft.locator("a[href*='upwork.com']").count() == 1)
+    check("Footer: fictional-business disclosure and copyright", "self-initiated conceptual project" in ft.inner_text() and "© " in ft.inner_text())
+
+    # 3b. Navigation: Home, Work, About, Contact on desktop; a Menu button on mobile
+    NAV = [("Home", "/"), ("Work", "/work"), ("About", "/about"), ("Contact", "/contact")]
+    page.goto(BASE + "/", wait_until="networkidle")
+    labels = [a.inner_text().strip() for a in page.locator("nav[aria-label=Main] > ul a").all()]
+    check("desktop nav shows Home, Work, About, Contact", labels == [n for n, _ in NAV], str(labels))
+    for label, href in NAV:
+        page.goto(BASE + "/", wait_until="networkidle")
+        page.locator("nav[aria-label=Main] > ul").get_by_role("link", name=label, exact=True).click()
+        page.wait_for_url(BASE + href if href != "/" else BASE + "/")
+        cur = page.locator("nav[aria-label=Main] > ul a[aria-current=page]")
+        check(f"desktop nav '{label}' opens {href} and is marked current", page.url.rstrip("/") == (BASE + href).rstrip("/") and cur.count() == 1 and cur.inner_text().strip() == label, page.url)
+    page.goto(BASE + CASE, wait_until="networkidle")
+    check("case study marks Work as current", page.locator("nav[aria-label=Main] > ul a[aria-current=page]").inner_text().strip() == "Work")
+    check("Menu button hidden on desktop", not page.get_by_role("button", name="Menu").is_visible())
+
+    mob = browser.new_context(viewport={"width": 375, "height": 800}, is_mobile=True, has_touch=True).new_page()
     mob.goto(BASE + "/", wait_until="networkidle")
-    check("375px: header Upwork button hidden (space), other Upwork links still visible", mob.locator("header a[href*='upwork.com']").filter(visible=True).count() == 0 and mob.locator("main a[href*='upwork.com']").filter(visible=True).count() == 2)
+    menu = mob.get_by_role("button", name="Menu")
+    check("375px: Menu button visible, desktop links hidden", menu.is_visible() and mob.locator("nav[aria-label=Main] > ul").is_hidden())
+    check("375px: menu starts closed", menu.get_attribute("aria-expanded") == "false")
+    menu.click()
+    panel = mob.locator(f"[id='{menu.get_attribute('aria-controls')}']")
+    check("375px: Menu opens the panel with 4 links", menu.get_attribute("aria-expanded") == "true" and panel.is_visible() and panel.locator("a").count() == 4)
+    over = mob.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
+    check("375px: open menu causes no horizontal overflow", over <= 0, f"{over}px")
+    mob.keyboard.press("Escape")
+    check("375px: Escape closes the menu and returns focus to the button", menu.get_attribute("aria-expanded") == "false" and panel.is_hidden() and mob.evaluate("document.activeElement.textContent.trim()") == "Menu")
+    for label, href in NAV[1:]:
+        mob.get_by_role("button", name="Menu").click()
+        mob.locator(f"[id='{mob.get_by_role('button', name='Menu').get_attribute('aria-controls')}']").get_by_role("link", name=label, exact=True).click()
+        mob.wait_for_url(BASE + href)
+        m = mob.get_by_role("button", name="Menu")
+        check(f"375px: menu link '{label}' opens {href} and the menu closes", mob.url == BASE + href and m.get_attribute("aria-expanded") == "false")
     mob.context.close()
+
+    # 3c. Home Selected work and the Work page share one data source
+    page.goto(BASE + "/", wait_until="networkidle")
+    check("Home: 'View all projects' links to /work", page.get_by_role("link", name="View all projects").get_attribute("href") == "/work")
+    check("Home: Selected work lists the featured project", page.locator(f"main a[href='{CASE}']").count() >= 1)
+    starts = page.locator("main").get_by_role("link", name="Start a project")
+    check("Home: every 'Start a project' link goes to /contact (hero and closing CTA)", starts.count() == 2 and all(starts.nth(i).get_attribute("href") == "/contact" for i in range(2)))
+    check("Home: hero 'View my work' links to /work", page.get_by_role("link", name="View my work").get_attribute("href") == "/work")
+    check("Home: supporting line shown", "Building modern web experiences and exploring AI\u2011powered solutions." in page.locator("main").inner_text())
+    home_h2 = [h.inner_text().strip() for h in page.locator("main h2").all()]
+    check("Home: sections in order (What I build, Selected work, Skills, How I work, What you can expect, CTA)", len(home_h2) == 6, " | ".join(home_h2))
+    check("Home: one card per featured project", page.locator("section[aria-labelledby=work-title] article").count() == 1)
+    check("Home: hero BEFORE and AFTER images load eagerly", page.evaluate("[...document.querySelectorAll('section[aria-labelledby=hero-title] img')].every(i => i.loading === 'eager' && i.complete && i.naturalWidth > 0)"))
+    exp = page.locator("section[aria-labelledby=expect-title] li")
+    check("Home: 4 'What you can expect' points, each with an evidence link", exp.count() == 4 and all(exp.nth(i).locator("a").count() == 1 for i in range(4)))
+    check("Home: no testimonials section", "testimonial" not in page.locator("main").inner_text().lower())
+    check("Home: no Upwork link in the main content", page.locator("main a[href*='upwork.com']").count() == 0)
+    page.goto(BASE + "/work", wait_until="networkidle")
+    cards = page.locator("section[aria-label='All projects'] article")
+    check("Work: one card per published project (1)", cards.count() == 1, str(cards.count()))
+    check("Work: card shows category, title and a case-study link", "Website redesign" in cards.first.inner_text() and cards.first.locator(f"a[href='{CASE}']").count() == 1)
+    check("Work: category filter hidden with a single category", page.get_by_role("group", name="Filter projects by category").count() == 0)
+    page.goto(BASE + "/work?category=Nope", wait_until="networkidle")
+    check("Work: unknown ?category= still lists every project", page.locator("section[aria-label='All projects'] article").count() == 1)
+    # 3d. About page: photo, honest timeline and skill labels, no repetition of Home
+    page.goto(BASE + "/about", wait_until="networkidle")
+    main_text = page.locator("main").inner_text()
+    photo = page.locator("main img[src*='/about/alamgir-ahmed-portrait']")
+    check("About: portrait shown once, loaded eagerly, with descriptive alt text", photo.count() == 1 and photo.get_attribute("loading") == "eager" and "Alamgir Ahmed" in (photo.get_attribute("alt") or "") and photo.evaluate("i => i.complete && i.naturalWidth > 0"))
+    ratio = photo.evaluate("i => i.getBoundingClientRect().height / i.getBoundingClientRect().width")
+    check("About: portrait keeps its 4:5 shape (not stretched)", abs(ratio - 1.25) < 0.02, f"{ratio:.3f}")
+    check("About: H1 is the name and the role is 'Web Developer'", page.locator("h1").inner_text().strip() == "Alamgir Ahmed" and "Web Developer" in main_text)
+    tl = page.locator("section[aria-labelledby=background-title] ol > li")
+    tl_text = [tl.nth(i).inner_text() for i in range(tl.count())]
+    check("About: timeline has 4 entries", tl.count() == 4, str(tl.count()))
+    check("About: timeline dates match the confirmed history", "2016 – present" in tl_text[1] and "graphic designer" in tl_text[1].lower() and "2012 – 2015" in tl_text[2] and "PLC" in tl_text[2] and "2012" in tl_text[3] and "BSc" in tl_text[3] and "AIUB" in tl_text[3])
+    check("About: web development entry has no start date", tl_text[0].startswith("Now") and not re.search(r"20\d\d", tl_text[0]))
+    banned = [w for w in ["web developer since", "web development since", "years of web", "Used in client work", "expert", "testimonial", "What you can expect"] if w.lower() in main_text.lower()]
+    check("About: no invented claims or Home repetition", not banned, ", ".join(banned))
+    badges = page.locator("section[aria-labelledby=skills-title] li.card span.rounded-full").all_inner_texts()
+    check("About: every skill group is labelled 'Project experience'", len(badges) == 6 and all(b.strip().lower() == "project experience" for b in badges), str(badges))
+    check("About: 7 development approach steps", page.locator("section[aria-labelledby=approach-title] h3").count() == 7)
+    check("About: AI shown as 'Currently learning'", "currently learning" in page.locator("section[aria-labelledby=learning-title]").inner_text().lower())
+    ld = page.evaluate("JSON.parse(document.querySelector('script[type=\"application/ld+json\"]').textContent)")
+    check("About: Person structured data", ld.get("@type") == "Person" and ld.get("name") == "Alamgir Ahmed" and ld.get("jobTitle") == "Web Developer", str(ld)[:120])
+    check("About: CTA links to /work and /contact", page.locator("section[aria-labelledby=about-next-title] a[href='/work']").count() == 1 and page.locator("section[aria-labelledby=about-next-title] a[href='/contact']").count() == 1)
+    mob = browser.new_context(viewport={"width": 375, "height": 800}, is_mobile=True, has_touch=True).new_page()
+    mob.goto(BASE + "/about", wait_until="networkidle")
+    ph = mob.locator("main img[src*='portrait']").bounding_box()
+    h1 = mob.locator("h1").bounding_box()
+    check("375px About: photo sits above the name and fits the screen", ph["y"] < h1["y"] and ph["width"] <= 375 - 40, str(ph))
+    mob.context.close()
+
+    page.goto(BASE + "/contact", wait_until="networkidle")
+    check("Contact: Upwork and GitHub options shown", page.locator("main a[href*='upwork.com']").count() == 1 and page.locator(f"main a[href='https://github.com/alamgir-ahmed']").count() == 1)
     page.goto(BASE + "/", wait_until="networkidle")
 
     # 4. Skip link
@@ -124,6 +221,9 @@ with sync_playwright() as pw:
     check("unknown URL returns HTTP 404", status("/no-such-page") == 404)
     page.goto(BASE + "/no-such-page", wait_until="networkidle")
     check("404 page shows its heading", "doesn" in page.locator("h1").inner_text())
+    v404 = run_axe(page)
+    check("404 page: axe-core, no violations", not v404, "; ".join(v404))
+    check("404 page links to Home, Work and Contact", all(page.locator(f"main a[href='{h}']").count() >= 1 for h in ["/", "/work", "/contact"]))
     check("404 page is noindex", "noindex" in (page.locator("meta[name=robots]").first.get_attribute("content") or ""))
     check("unknown project slug returns 404", status("/projects/not-a-project") == 404)
 
@@ -146,6 +246,16 @@ with sync_playwright() as pw:
     box = page.locator("div.cursor-ew-resize").bounding_box()
     page.mouse.click(box["x"] + box["width"] * 0.25, box["y"] + box["height"] / 2)
     check("clicking the image moves the slider (25%)", abs(int(slider.input_value()) - 25) <= 1, slider.input_value())
+    # A real mouse drag with intermediate moves. Before the fix, the browser started a native
+    # image drag here (dragstart -> pointercancel) and the handle stopped moving.
+    page.evaluate("window.__evts = []; ['dragstart','pointercancel'].forEach(t => document.querySelector('div.cursor-ew-resize').addEventListener(t, () => window.__evts.push(t)))")
+    page.mouse.move(box["x"] + box["width"] * 0.25, box["y"] + box["height"] / 2)
+    page.mouse.down()
+    page.mouse.move(box["x"] + box["width"] * 0.75, box["y"] + box["height"] / 2, steps=12)
+    page.mouse.up()
+    check("mouse drag moves the slider (25% -> 75%)", abs(int(slider.input_value()) - 75) <= 1, slider.input_value())
+    check("mouse drag does not start a native image drag", page.evaluate("window.__evts") == [], str(page.evaluate("window.__evts")))
+    check("slider images are not draggable", page.evaluate("[...document.querySelectorAll('div.cursor-ew-resize img')].every(i => i.draggable === false)"))
     page.get_by_role("button", name="Search", exact=True).click()
     src = page.locator("div.cursor-ew-resize img").first.get_attribute("src")
     check("page buttons switch the comparison (Search)", "desktop-search-after" in src, src)
@@ -177,6 +287,14 @@ with sync_playwright() as pw:
     page.wait_for_timeout(500)
     bad = page.evaluate("[...document.querySelectorAll('#pagespeed details img')].filter(i => !i.complete || i.naturalWidth === 0).length")
     check("PSI: all 6 metrics screenshots load when opened", psi.locator("details[open]").count() == 6 and bad == 0, f"{bad} not loaded")
+    page.locator("#pagespeed").scroll_into_view_if_needed()
+    page.evaluate("document.getElementById('pagespeed').scrollIntoView()")
+    page.wait_for_timeout(400)
+    cur_toc = page.locator("nav[aria-label='On this page'] a[aria-current=location]")
+    check("Case study: contents list marks the section being read", cur_toc.count() == 1 and cur_toc.get_attribute("href") == "#pagespeed", cur_toc.get_attribute("href") if cur_toc.count() else "none")
+    check("Case study: breadcrumb links back to /work", page.locator("nav[aria-label=Breadcrumb] a[href='/work']").count() == 1)
+    check("Case study: closing CTA leads to /contact, Upwork kept as a secondary link", page.locator("#links a[href='/contact']").count() == 1 and page.locator("#links a[href*='upwork.com']").count() == 1)
+    check("Case study: 'More work' links to /work", page.locator("nav[aria-labelledby=more-work-title] a[href='/work']").count() == 1)
     check("Map feature included", "Leaflet and OpenStreetMap" in page.locator("#improvements").inner_text())
     check("Conceptual-project disclosure at the top", "Self-initiated conceptual project" in page.locator("main > article > header").inner_text())
 
@@ -195,7 +313,7 @@ with sync_playwright() as pw:
 
     # 9. SEO files
     sm = urllib.request.urlopen(BASE + "/sitemap.xml").read().decode()
-    check("sitemap.xml lists 3 pages", sm.count("<loc>") == 3 and CASE in sm, str(sm.count("<loc>")))
+    check("sitemap.xml lists 5 pages (Home, Work, About, Contact, case study)", sm.count("<loc>") == 5 and all(p in sm for p in ["/work<", "/about<", "/contact<", CASE]), str(sm.count("<loc>")))
     rb = urllib.request.urlopen(BASE + "/robots.txt").read().decode()
     check("robots.txt allows crawling and names the sitemap", "Allow: /" in rb and "sitemap.xml" in rb)
     check("Open Graph image served", status("/opengraph-image.jpg") == 200)
