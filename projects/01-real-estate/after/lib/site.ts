@@ -8,6 +8,17 @@ export const site = {
   author: "Alamgir Ahmed",
 } as const;
 
+/**
+ * Public base URL, used for canonical links, Open Graph images and the sitemap.
+ * On Vercel, VERCEL_PROJECT_PRODUCTION_URL is set automatically at build time,
+ * so no environment variable needs to be configured by hand.
+ */
+export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL
+  ? process.env.NEXT_PUBLIC_SITE_URL
+  : process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "http://localhost:3000";
+
 export type NavItem = { href: string; label: string };
 
 export const mainNav: NavItem[] = [

@@ -4,9 +4,13 @@ import "@fontsource-variable/manrope";
 import "./globals.css";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
-import { site } from "@/lib/site";
+import { photos } from "@/lib/photo-credits";
+import { site, siteUrl } from "@/lib/site";
+
+const ogImage = photos["hero-villa"];
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
     default: `${site.name} — Homes Abroad, Explained Clearly`,
     template: `%s | ${site.name}`,
@@ -14,6 +18,14 @@ export const metadata: Metadata = {
   description: site.description,
   applicationName: site.name,
   authors: [{ name: site.author }],
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    siteName: site.name,
+    locale: "en_GB",
+    images: [{ url: ogImage.src, width: ogImage.width, height: ogImage.height, alt: ogImage.alt }],
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {

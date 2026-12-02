@@ -710,6 +710,10 @@ export function getListing(slug: string): Listing | undefined {
   return listings.find((listing) => listing.slug === slug);
 }
 
+export function getListingById(id: string): Listing | undefined {
+  return listings.find((listing) => listing.id === id);
+}
+
 export function listingsByCountry(country: CountrySlug): Listing[] {
   return listings.filter((listing) => listing.country === country);
 }
@@ -722,10 +726,10 @@ export function countByStatus(status: ListingStatus): number {
   return listings.filter((listing) => listing.status === status).length;
 }
 
-/** Up to `limit` other listings: same country first, then the same type elsewhere. */
+/** Up to `limit` other listings (sale or rent, as this one): same country, then same type, then any. */
 export function similarListings(listing: Listing, limit = 3): Listing[] {
   const others = listings.filter((item) => item.id !== listing.id && item.status === listing.status);
   const sameCountry = others.filter((item) => item.country === listing.country);
   const sameType = others.filter((item) => item.country !== listing.country && item.type === listing.type);
-  return [...sameCountry, ...sameType].slice(0, limit);
+  return [...new Set([...sameCountry, ...sameType, ...others])].slice(0, limit);
 }

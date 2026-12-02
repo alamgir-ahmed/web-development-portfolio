@@ -6,6 +6,9 @@
 - Step 4.1: project setup, design system and site layout
 - Step 4.2: listing data and photos
 - Step 4.3: Properties page, with search, filters, sorting, pagination, currency and unit switchers, and saved homes
+- Step 4.4: property pages, with gallery lightbox, key facts, repayment estimator, area map, validated enquiry form and API
+- Step 4.5: Home, Destinations (with researched foreign-buyer rules and sources), Saved, Buyer Guide, About and Contact pages
+- Step 4.6: SEO (metadata, canonical URLs, Open Graph, sitemap, robots.txt, favicon) and accessibility checks
 
 ## Tech Stack
 | Area | Choice |
@@ -51,6 +54,22 @@ node tests/check_after_data.ts
 
 Search logic is in `lib/filters.ts`. It is made of pure functions, so it can be unit-tested without a browser.
 
+## Enquiry API (demo)
+`POST /api/enquiry` accepts JSON and validates it on the server with the same rules as the browser form (`lib/validation.ts`). It responds with:
+
+| Status | When |
+|---|---|
+| 200 | A valid enquiry, with a reference number |
+| 422 | Field errors, or an unknown listing |
+| 415 | The body is not JSON |
+| 400 | The JSON is malformed |
+| 413 | The body is over 10 KB |
+
+A hidden spam-trap field quietly ignores simple bots. **Nothing is stored, emailed or logged**, because this conceptual site has no email service or database.
+
+## Maps
+Maps use Leaflet with free OpenStreetMap tiles, so no API key is needed. Property maps show an approximate neighbourhood circle, never an exact address.
+
 ## Tests
 Run from `projects/01-real-estate`:
 ```bash
@@ -61,6 +80,8 @@ node tests/test_after_filters.ts        # search, currency and unit logic (unit 
 node tests/expected_after_results.ts > expected.json
 python3 tests/test_after_step1.py http://localhost:3000 ./screenshots
 python3 tests/test_after_step3.py http://localhost:3000 ./screenshots expected.json
+python3 tests/test_after_phase4.py http://localhost:3000 ./screenshots after/node_modules/axe-core/axe.min.js
+node tests/test_after_logic.ts          # enquiry validation, repayment formula, buyer-rules content
 ```
 
 ## Run Locally
