@@ -18,7 +18,6 @@ export const metadata: Metadata = {
   description: site.description,
   applicationName: site.name,
   authors: [{ name: site.author }],
-  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     siteName: site.name,

@@ -49,6 +49,19 @@ with sync_playwright() as p:
         for h in page.eval_on_selector_all("a[href^='/']", "els => els.map(e => e.getAttribute('href'))"):
             hrefs.add(h)
 
+    # ---------- Canonical URLs: every page points to itself, never to another page ----------
+    import urllib.parse as _u
+    canon_bad = []
+    for path in PAGES + ["/properties?country=portugal&sort=price-desc", "/destinations"]:
+        page.goto(BASE + path)
+        href = page.get_attribute("link[rel=canonical]", "href") or ""
+        expected = path.split("?")[0]
+        if (_u.urlparse(href).path or "/") != expected:
+            canon_bad.append(f"{path} -> {href or 'none'}")
+    check("Every page's canonical URL points to itself (filtered URLs -> /properties)", not canon_bad, " | ".join(canon_bad))
+    page.goto(BASE + "/properties/not-a-real-home")
+    check("404 page has no canonical pointing to the home page", page.locator("link[rel=canonical]").count() == 0)
+
     # ---------- Internal links ----------
     broken = [h for h in sorted(hrefs) if page.request.get(BASE + h).status != 200]
     check(f"All {len(hrefs)} internal links return 200", not broken, ", ".join(broken))

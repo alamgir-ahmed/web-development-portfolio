@@ -6,6 +6,8 @@ export const metadata: Metadata = {
   title: "Properties for sale and rent",
   description:
     "Search homes for sale and rent in Malaysia, Thailand, Portugal, Mexico and New Zealand. Filter by price, size, bedrooms and tenure, in your own currency.",
+  // Filtered and sorted URLs (?country=..., ?sort=...) are variations of this page.
+  alternates: { canonical: "/properties" },
 };
 
 /*

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { DestinationCard } from "@/components/DestinationCard";
@@ -28,6 +29,11 @@ const faqs = [
     a: "Use the enquiry form on any property. A local agent can show you the home on a live video call, or meet you there in person.",
   },
 ];
+
+// Each page declares its own canonical URL (the layout sets none, so nothing inherits the wrong one).
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 export default function HomePage() {
   const hero = photos["hero-villa"];

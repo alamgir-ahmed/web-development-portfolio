@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   description: "Your shortlist of homes abroad, saved privately in this browser so you can compare them later.",
   // A personal page: nothing useful for search engines.
   robots: { index: false, follow: true },
+  alternates: { canonical: "/saved" },
 };
 
 export default function SavedPage() {
