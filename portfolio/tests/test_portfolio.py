@@ -105,7 +105,7 @@ with sync_playwright() as pw:
     #    never in the header, and always the same clean profile URL
     UPWORK = "https://www.upwork.com/freelancers/~0100ed592adb9b6084"
     EMAIL = "alamgirahmed.designer@gmail.com"
-    expected = {"/": 1, "/work": 1, "/about": 1, "/contact": 2, CASE: 2}
+    expected = {"/": 2, "/work": 1, "/about": 1, "/contact": 2, CASE: 2}
     for path, n in expected.items():
         page.goto(BASE + path, wait_until="networkidle")
         hrefs = page.evaluate("[...document.querySelectorAll('a[href*=\\'upwork.com\\']')].map(a => a.href)")
@@ -115,7 +115,7 @@ with sync_playwright() as pw:
         body = page.locator("body").inner_text()
         stats = [w for w in ["Top Rated", "Job Success", "earned", "hours worked", "jobs completed", "100+ clients"] if w.lower() in body.lower()]
         check(f"{path}: no Upwork statistics shown", not stats, ", ".join(stats))
-        if path == "/contact":
+        if path in ("/contact", "/"):
             mails = page.evaluate("[...document.querySelectorAll('a[href^=\"mailto:\"]')].map(a => a.getAttribute('href'))")
             check(f"{path}: every email link uses the approved address", mails and all(m == "mailto:" + EMAIL for m in mails), str(mails))
         else:
@@ -221,24 +221,26 @@ with sync_playwright() as pw:
     # 3c. Home Selected work and the Work page share one data source
     page.goto(BASE + "/", wait_until="networkidle")
     check("Home: 'View all projects' links to /work", page.get_by_role("link", name="View all projects").get_attribute("href") == "/work")
-    check("Home: Selected work lists the featured project", page.locator(f"main a[href='{CASE}']").count() >= 1)
-    starts = page.locator("main").get_by_role("link", name="Start a project")
-    check("Home: every 'Start a project' link goes to /contact (hero and closing CTA)", starts.count() == 2 and all(starts.nth(i).get_attribute("href") == "/contact" for i in range(2)))
-    check("Home: hero 'View my work' links to /work", page.get_by_role("link", name="View my work").get_attribute("href") == "/work")
+    hero_el = page.locator("section[aria-labelledby=hero-title]")
+    check("Home: H1 is the owner's name", page.locator("main h1").inner_text().strip().endswith("Alamgir Ahmed") and page.locator("main h1").count() == 1)
+    check("Home: hero shows the role and the portrait (loaded eagerly)", "WEB DEVELOPER" in hero_el.inner_text().upper() and page.evaluate("(() => { const i = document.querySelector('section[aria-labelledby=hero-title] img'); return !!i && i.alt.includes('Alamgir Ahmed') && i.loading === 'eager' && i.complete && i.naturalWidth > 0; })()"))
+    check("Home: hero 'View my work' links to /work and 'Contact me' to /contact", hero_el.get_by_role("link", name="View my work").get_attribute("href") == "/work" and hero_el.get_by_role("link", name="Contact me").get_attribute("href") == "/contact")
     check("Home: supporting line shown", "Building modern web experiences and exploring AI\u2011powered solutions." in page.locator("main").inner_text())
     home_h2 = [h.inner_text().strip() for h in page.locator("main h2").all()]
-    check("Home: sections in order (What I build, Selected work, Skills, How I work, What you can expect, CTA)", len(home_h2) == 6, " | ".join(home_h2))
+    check("Home: 4 sections after the hero (projects, expertise, capabilities, contact)", home_h2 == ["Websites and apps I have built", "My development toolkit", "What I can do for your website", "Have a website to build or improve?"], " | ".join(home_h2))
     home_cards = page.locator("section[aria-labelledby=work-title] article")
     check("Home: one card per featured project (3)", home_cards.count() == 3, str(home_cards.count()))
-    check("Home: Kitaloop third, labelled REFERENCE/REDESIGN", home_cards.nth(2).locator(f"a[href='{KITALOOP}']").count() == 1 and "REFERENCE" in home_cards.nth(2).inner_text())
-    check("Home: Kestrel Key first, Morrow Forms second", home_cards.nth(0).locator(f"a[href='{CASE}']").count() == 1 and home_cards.nth(1).locator(f"a[href='{MORROW}']").count() == 1)
-    check("Home: hero still shows Kestrel Key (BEFORE/AFTER)", page.locator(f"section[aria-labelledby=hero-title] a[href='{CASE}']").count() == 1)
-    check("Home: Morrow card has no BEFORE/AFTER labels", not re.search(r"\b(BEFORE|AFTER)\b", home_cards.nth(1).inner_text()) and "original product concept" in home_cards.nth(1).inner_text())
-    check("Home: hero BEFORE and AFTER images load eagerly", page.evaluate("[...document.querySelectorAll('section[aria-labelledby=hero-title] img')].every(i => i.loading === 'eager' && i.complete && i.naturalWidth > 0)"))
-    exp = page.locator("section[aria-labelledby=expect-title] li")
-    check("Home: 4 'What you can expect' points, each with an evidence link", exp.count() == 4 and all(exp.nth(i).locator("a").count() == 1 for i in range(4)))
+    check("Home: Kestrel Key, Morrow Forms, Kitaloop in order", home_cards.nth(0).locator(f"a[href='{CASE}']").count() >= 1 and home_cards.nth(1).locator(f"a[href='{MORROW}']").count() >= 1 and home_cards.nth(2).locator(f"a[href='{KITALOOP}']").count() >= 1)
+    check("Home: each project card links to its case study, live site and code", all(home_cards.nth(i).locator("a[href^='/projects/']").count() >= 1 and home_cards.nth(i).locator("a[href^='https://'][href*='vercel.app']").count() == 1 and home_cards.nth(i).locator("a[href^='https://github.com/']").count() == 1 for i in range(3)))
+    check("Home: project cards say they are self-initiated", all("Self-initiated project" in home_cards.nth(i).inner_text() for i in range(3)))
+    check("Home: 12 technology tiles", page.locator("section[aria-labelledby=skills-title] ul li.card").count() == 12)
+    caps = page.locator("section[aria-labelledby=capabilities-title] li")
+    check("Home: 4 capabilities, each linking to a case study", caps.count() == 4 and all(caps.nth(i).locator("a[href^='/projects/']").count() == 1 for i in range(4)))
+    cta = page.locator("section[aria-labelledby=cta-title]")
+    check("Home: contact section links to /contact, email and Upwork", cta.locator("a[href='/contact']").count() == 1 and cta.locator(f"a[href='mailto:{EMAIL}']").count() == 1 and cta.locator(f"a[href='{UPWORK}']").count() == 1)
+    banned = [w for w in ["what we build", "our process", "what you can expect", "our team", " we "] if w in page.locator("main").inner_text().lower()]
+    check("Home: no agency wording", not banned, ", ".join(banned))
     check("Home: no testimonials section", "testimonial" not in page.locator("main").inner_text().lower())
-    check("Home: no Upwork link in the main content", page.locator("main a[href*='upwork.com']").count() == 0)
     page.goto(BASE + "/work", wait_until="networkidle")
     cards = page.locator("section[aria-label='All projects'] article")
     check("Work: one card per published project (3)", cards.count() == 3, str(cards.count()))
