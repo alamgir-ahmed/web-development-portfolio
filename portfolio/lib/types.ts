@@ -169,6 +169,23 @@ export type ProductProject = {
   limitations: string[];
   /** Live PageSpeed Insights evidence. Optional: the section only appears when reports exist. */
   psi?: { intro: string; reports: PsiReport[]; fieldData: string; disclosures: string[] };
+  /** Optional wording overrides for the case-study template. Anything left out keeps the original (Morrow) wording. */
+  copy?: Partial<ProductCopy>;
+};
+
+export type ProductCopy = {
+  /** Bold label in front of demoNotice in the page header. */
+  demoLabel: string;
+  /** The "Results" cell in the header facts. */
+  results: string;
+  productTitle: string;
+  mainCaption: string;
+  mobileCaption: string;
+  designTitle: string;
+  fixesTitle: string;
+  technologiesIntro: string;
+  /** Small print under the live links. */
+  linksNote: string;
 };
 
 /**

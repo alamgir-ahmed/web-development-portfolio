@@ -4,6 +4,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { MAX_FEATURED, projects, publishedProjects, selectCategories, selectFeatured, selectPublished } from "../lib/projects.ts";
 import { coverShot, isPerformance, isProduct, liveUrl, type Project } from "../lib/types.ts";
+import { assets } from "../lib/assets.ts";
 
 // Test fixtures: copies of a real project with only the shared fields under test changed.
 type Shared = Partial<Pick<Project, "published" | "featured" | "category">>;
@@ -89,5 +90,17 @@ test("real data: Project 03 (Kitaloop) is a published performance redesign, feat
 });
 
 test("real data: projects are listed newest first", () => {
-  assert.deepEqual(projects.map((p) => p.number), ["03", "02", "01"]);
+  assert.deepEqual(projects.map((p) => p.number), ["04", "03", "02", "01"]);
+});
+
+test("real data: Slotwise is a published, unfeatured product with real links", () => {
+  const s = projects.find((p) => p.slug === "slotwise-appointment-booking-saas");
+  assert.ok(s && s.published && isProduct(s), "Slotwise is a published product");
+  assert.equal(s.featured, undefined, "Home's Selected work is unchanged");
+  if (isProduct(s)) {
+    assert.equal(liveUrl(s), "https://slotwise-booking-saas.vercel.app/");
+    assert.ok(s.links.repo.startsWith("https://github.com/alamgir-ahmed/"));
+    assert.ok(s.disclosure.includes("fictional"), "states the business is fictional");
+    for (const shot of [s.cover.main, s.cover.mobile, ...s.tour.flatMap((t) => (t.shot ? [t.shot] : []))]) assert.ok(assets[shot.asset], `asset ${shot.asset} is registered`);
+  }
 });

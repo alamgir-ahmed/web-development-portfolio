@@ -18,7 +18,8 @@ AXE = open(sys.argv[2] if len(sys.argv) > 2 else "node_modules/axe-core/axe.min.
 CASE = "/projects/kestrel-key-real-estate-redesign"
 MORROW = "/projects/morrow-forms"
 KITALOOP = "/projects/kitaloop-ewaste-redesign"
-PAGES = {"/": "/", "/work": "/work", "/about": "/about", "/contact": "/contact", CASE: CASE, MORROW: MORROW, KITALOOP: KITALOOP}
+SLOTWISE = "/projects/slotwise-appointment-booking-saas"
+PAGES = {"/": "/", "/work": "/work", "/about": "/about", "/contact": "/contact", CASE: CASE, MORROW: MORROW, KITALOOP: KITALOOP, SLOTWISE: SLOTWISE}
 WIDTHS = [375, 768, 1024, 1440]
 
 results = []
@@ -243,26 +244,26 @@ with sync_playwright() as pw:
     check("Home: no testimonials section", "testimonial" not in page.locator("main").inner_text().lower())
     page.goto(BASE + "/work", wait_until="networkidle")
     cards = page.locator("section[aria-label='All projects'] article")
-    check("Work: one card per published project (3)", cards.count() == 3, str(cards.count()))
-    check("Work: newest first (Kitaloop, Morrow, Kestrel)", cards.nth(0).locator(f"a[href='{KITALOOP}']").count() == 1 and cards.nth(1).locator(f"a[href='{MORROW}']").count() == 1 and cards.nth(2).locator(f"a[href='{CASE}']").count() == 1)
+    check("Work: one card per published project (4)", cards.count() == 4, str(cards.count()))
+    check("Work: newest first (Slotwise, Kitaloop, Morrow, Kestrel)", cards.nth(0).locator(f"a[href='{SLOTWISE}']").count() == 1 and cards.nth(1).locator(f"a[href='{KITALOOP}']").count() == 1 and cards.nth(2).locator(f"a[href='{MORROW}']").count() == 1 and cards.nth(3).locator(f"a[href='{CASE}']").count() == 1)
     kc = cards.filter(has=page.locator(f"a[href='{CASE}']"))
     mc = cards.filter(has=page.locator(f"a[href='{MORROW}']"))
     check("Work: Kestrel card shows its category and case-study link", kc.count() == 1 and "Website redesign" in kc.inner_text())
     check("Work: Morrow card shows its category and case-study link", mc.count() == 1 and "SaaS product" in mc.inner_text())
     flt = page.get_by_role("group", name="Filter projects by category")
-    check("Work: category filter shown with two categories", flt.count() == 1 and [b.inner_text().strip() for b in flt.get_by_role("button").all()] == ["All", "Website redesign", "SaaS product"])
+    check("Work: category filter shown with two categories", flt.count() == 1 and [b.inner_text().strip() for b in flt.get_by_role("button").all()] == ["All", "SaaS product", "Website redesign"])
     flt.get_by_role("button", name="SaaS product").click()
     page.wait_for_url(re.compile(r"category=SaaS"))
     page.wait_for_timeout(300)
-    check("Work: 'SaaS product' filter shows Morrow only, is pressed and is kept in the URL",
-          cards.count() == 1 and mc.count() == 1 and flt.get_by_role("button", name="SaaS product").get_attribute("aria-pressed") == "true")
+    check("Work: 'SaaS product' filter shows Slotwise and Morrow, is pressed and is kept in the URL",
+          cards.count() == 2 and mc.count() == 1 and cards.filter(has=page.locator(f"a[href='{SLOTWISE}']")).count() == 1 and flt.get_by_role("button", name="SaaS product").get_attribute("aria-pressed") == "true")
     flt.get_by_role("button", name="All").click()
     page.wait_for_timeout(300)
-    check("Work: 'All' shows every project again", cards.count() == 3 and "category=" not in page.url)
+    check("Work: 'All' shows every project again", cards.count() == 4 and "category=" not in page.url)
     page.goto(BASE + "/work?category=Website%20redesign", wait_until="networkidle")
     check("Work: ?category=Website redesign shows Kitaloop and Kestrel", page.locator("section[aria-label='All projects'] article").count() == 2 and page.locator(f"section[aria-label='All projects'] a[href='{CASE}']").count() == 1 and page.locator(f"section[aria-label='All projects'] a[href='{KITALOOP}']").count() == 1)
     page.goto(BASE + "/work?category=Nope", wait_until="networkidle")
-    check("Work: unknown ?category= still lists every project", page.locator("section[aria-label='All projects'] article").count() == 3)
+    check("Work: unknown ?category= still lists every project", page.locator("section[aria-label='All projects'] article").count() == 4)
 
     # 3c2. Morrow Forms product case study (no BEFORE/AFTER)
     page.goto(BASE + MORROW, wait_until="networkidle")
@@ -282,10 +283,23 @@ with sync_playwright() as pw:
     check("Morrow: PageSpeed links to Google's report for morrow-forms.vercel.app", psi.locator("a[href='https://pagespeed.web.dev/analysis/https-morrow-forms-vercel-app/7jlhkphnzvu70xnyz1jn0f']").count() >= 1)
     check("Morrow: PageSpeed shows the test date and 4 screenshots", "3 Dec 2026" in psi_text and psi.locator("img").count() == 4)
     check("Morrow: PageSpeed states there is no field data", "No Data" in psi_text and "not a measure of real visitors" in psi_text)
-    check("Morrow: 'More case studies' links to Kestrel Key", page.locator(f"nav[aria-labelledby=more-work-title] a[href='{CASE}']").count() == 1)
+    check("Morrow: 'More case studies' links to Slotwise and Kitaloop", page.locator(f"nav[aria-labelledby=more-work-title] a[href='{SLOTWISE}']").count() == 1 and page.locator(f"nav[aria-labelledby=more-work-title] a[href='{KITALOOP}']").count() == 1)
     check("Morrow: Open Graph image is the Morrow cover", "02-morrow-forms/cover" in (page.locator("meta[property='og:image']").first.get_attribute("content") or ""))
     page.goto(BASE + CASE, wait_until="networkidle")
-    check("Kestrel: 'More case studies' links to Morrow Forms", page.locator(f"nav[aria-labelledby=more-work-title] a[href='{MORROW}']").count() == 1)
+    check("Kestrel: 'More case studies' links to Slotwise", page.locator(f"nav[aria-labelledby=more-work-title] a[href='{SLOTWISE}']").count() == 1)
+    # 3c2b. Slotwise full-stack product case study
+    page.goto(BASE + SLOTWISE, wait_until="networkidle")
+    art = page.locator("main > article")
+    toc_ids = page.evaluate("[...document.querySelectorAll(\"nav[aria-label='On this page'] a\")].map(a => a.getAttribute('href').slice(1))")
+    check("Slotwise: contents links each have a matching section", len(toc_ids) >= 13 and all(page.locator(f"section[id='{i}']").count() == 1 for i in toc_ids), ",".join(toc_ids))
+    hdr = page.locator("main > article > header").inner_text()
+    check("Slotwise: conceptual-project and demo disclosures at the top", "Self-initiated conceptual project" in hdr and "fictional" in hdr and "Live demo with a real database" in hdr and "Browser-only" not in hdr)
+    check("Slotwise: live app and repo links", page.locator("main a[href='https://slotwise-booking-saas.vercel.app/']").count() >= 3 and page.locator("main a[href='https://github.com/alamgir-ahmed/slotwise-booking-saas']").count() >= 2)
+    check("Slotwise: product tour has 9 features with screenshots", page.locator("#tour article").count() == 9 and page.locator("#tour article img").count() == 9)
+    check("Slotwise: 6 issues listed in 'Found and fixed'", page.locator("#fixes ol > li").count() == 6)
+    check("Slotwise: concurrency result stated", "1 accepted, 11 refused" in page.locator("#testing").inner_text())
+    check("Slotwise: no browser-only or localStorage wording", "localStorage" not in art.inner_text() and "stays in your own browser" not in art.inner_text())
+    check("Slotwise: Open Graph image is the Slotwise cover", "04-slotwise/cover" in (page.locator("meta[property='og:image']").first.get_attribute("content") or ""))
     # 3c3. Kitaloop performance redesign case study
     page.goto(BASE + KITALOOP, wait_until="networkidle")
     toc_ids = page.evaluate("[...document.querySelectorAll(\"nav[aria-label='On this page'] a\")].map(a => a.getAttribute('href').slice(1))")
@@ -443,7 +457,7 @@ with sync_playwright() as pw:
 
     # 9. SEO files
     sm = urllib.request.urlopen(BASE + "/sitemap.xml").read().decode()
-    check("sitemap.xml lists 7 pages (Home, Work, About, Contact, 3 case studies)", sm.count("<loc>") == 7 and all(p in sm for p in ["/work<", "/about<", "/contact<", CASE, MORROW, KITALOOP]), str(sm.count("<loc>")))
+    check("sitemap.xml lists 8 pages (Home, Work, About, Contact, 4 case studies)", sm.count("<loc>") == 8 and all(p in sm for p in ["/work<", "/about<", "/contact<", CASE, MORROW, KITALOOP, SLOTWISE]), str(sm.count("<loc>")))
     rb = urllib.request.urlopen(BASE + "/robots.txt").read().decode()
     check("robots.txt allows crawling and names the sitemap", "Allow: /" in rb and "sitemap.xml" in rb)
     check("Open Graph image served", status("/opengraph-image.jpg") == 200)

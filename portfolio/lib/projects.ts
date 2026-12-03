@@ -2,6 +2,7 @@ import type { Project } from "./types.ts";
 import { kitaloop } from "./projects/kitaloop.ts";
 import { morrowForms } from "./projects/morrow-forms.ts";
 import { realEstate } from "./projects/real-estate.ts";
+import { slotwise } from "./projects/slotwise.ts";
 
 /**
  * All projects, newest first. To add a project:
@@ -11,7 +12,7 @@ import { realEstate } from "./projects/real-estate.ts";
  *   3. Set `published: true` to show it, and `featured: 1–3` to also show it in Home's Selected work.
  * The Work page, Home, case-study pages and the sitemap all read from the helpers below.
  */
-export const projects: Project[] = [kitaloop, morrowForms, realEstate];
+export const projects: Project[] = [slotwise, kitaloop, morrowForms, realEstate];
 
 /** Home shows at most this many featured projects. */
 export const MAX_FEATURED = 3;

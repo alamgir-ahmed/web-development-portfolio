@@ -33,9 +33,11 @@ portfolio/
 │   ├── projects/real-estate.ts   Project 01 content (redesign)
 │   ├── projects/morrow-forms.ts  Project 02 content (original product)
 │   ├── projects/kitaloop.ts      Project 03 content (performance redesign; code in alamgir-ahmed/kitaloop-ewaste-redesign)
+│   ├── projects/slotwise.ts      Project 04 content (full-stack product; code in alamgir-ahmed/slotwise-booking-saas)
 │   ├── types.ts                  Project types: RedesignProject and ProductProject
 │   └── assets.ts                 Image list (file names and sizes)
 ├── public/projects/01-real-estate/   WebP screenshots for Project 01
+├── public/projects/04-slotwise/      WebP screenshots for Project 04 (from the running Slotwise production build, 4 Dec 2026)
 ├── public/projects/03-kitaloop/      WebP screenshots for Project 03 (live redesign, reference site captured 3 Dec 2026, cropped PageSpeed reports)
 ├── public/projects/02-morrow-forms/  WebP screenshots for Project 02 (from the morrow-forms repo's docs/screenshots)
 ├── public/about/                 About portrait (crop of the owner's photo, 400 and 680 px WebP)
@@ -70,7 +72,7 @@ Quality checks: `npm run typecheck`, `npm run lint` and `npm run test:data` (the
 2. Add one entry per image to `lib/assets.ts`. Each entry gives the file name, width and height for every size.
 3. Create `lib/projects/<name>.ts` that exports a `Project` object. There are two formats; TypeScript reports any missing field:
    - a **website redesign** (`RedesignProject`, with BEFORE/AFTER sites): use `lib/projects/real-estate.ts` as the template;
-   - an **original product** (`ProductProject`, `format: "product"`, no BEFORE/AFTER): use `lib/projects/morrow-forms.ts` as the template. Its page is rendered by `components/case-study/ProductCaseStudy.tsx`, and its PageSpeed section appears only once `psi` reports are added.
+   - an **original product** (`ProductProject`, `format: "product"`, no BEFORE/AFTER): use `lib/projects/morrow-forms.ts` as the template. Its page is rendered by `components/case-study/ProductCaseStudy.tsx`, and its PageSpeed section appears only once `psi` reports are added. Template wording (header labels, section titles, captions) can be overridden per project with the optional `copy` field; see `lib/projects/slotwise.ts`.
    - a **performance redesign benchmarked against a real reference site** (`PerformanceProject`, `format: "performance"`): use `lib/projects/kitaloop.ts` as the template. Its page is rendered by `components/case-study/PerformanceCaseStudy.tsx` (scoreboard, reference audit, side-by-side screenshots, both PageSpeed reports).
 4. Add the project to the list in `lib/projects.ts`. Put the newest project first.
 5. In the project file, set:

@@ -35,6 +35,19 @@ export function ProductCaseStudy({ p, others }: { p: ProductProject; others: Pro
     return `${String(i + 1).padStart(2, "0")} · ${sections[i][1]}`;
   };
   const e2e = p.testing.rows.find((r) => r.check.startsWith("End-to-end"))?.result.replace(" passed", "");
+  // Template wording. Projects can override any of it with `copy`; the defaults are Morrow's original text.
+  const c = {
+    demoLabel: "Browser-only demo. ",
+    results: `${e2e} automated browser checks · local Lighthouse 100 in all four categories`,
+    productTitle: "One calm loop: create, share, review",
+    mainCaption: "Landing page, desktop",
+    mobileCaption: "Inline validation on a phone",
+    designTitle: "An original, quietly optimistic identity",
+    fixesTitle: "Tested in a real browser, then fixed",
+    technologiesIntro: "No framework, database, paid services or secret keys are needed.",
+    linksNote: "Everything you create in the live app stays in your own browser. Use example data only.",
+    ...p.copy,
+  };
 
   return (
     <article>
@@ -61,7 +74,7 @@ export function ProductCaseStudy({ p, others }: { p: ProductProject; others: Pro
             {p.disclosure.replace(/^Self-initiated conceptual project\.\s*/, "")}
           </p>
           <p className="mt-3 max-w-3xl rounded-xl border border-line-strong bg-panel/60 p-4 text-[15px] text-fg">
-            <span className="font-semibold">Browser-only demo. </span>
+            <span className="font-semibold">{c.demoLabel}</span>
             {p.demoNotice.replace(/^Morrow is a browser-only demo\.\s*/, "")}
           </p>
 
@@ -79,7 +92,7 @@ export function ProductCaseStudy({ p, others }: { p: ProductProject; others: Pro
               ["Role", p.role],
               ["Type", p.kind],
               ["Stack", p.stack],
-              ["Results", `${e2e} automated browser checks · local Lighthouse 100 in all four categories`],
+              ["Results", c.results],
             ].map(([k, v]) => (
               <div key={k} className="bg-ink/90 p-5">
                 <dt className="font-mono text-xs uppercase tracking-wider text-muted">{k}</dt>
@@ -97,17 +110,17 @@ export function ProductCaseStudy({ p, others }: { p: ProductProject; others: Pro
           <Section
             id="product"
             eyebrow="The product"
-            title="One calm loop: create, share, review"
+            title={c.productTitle}
             intro="Genuine screenshots of the running app on a desktop browser and an emulated phone (390 × 844 CSS pixels)."
           >
             <div className="grid gap-6 md:grid-cols-[1fr_15rem] md:items-start">
               <figure className="card p-4 sm:p-5">
                 <Img shot={p.cover.main} sizes="(min-width: 1216px) 640px, (min-width: 768px) calc(100vw - 24rem), calc(100vw - 4.5rem)" priority />
-                <figcaption className="mt-3 text-sm text-muted">Landing page, desktop</figcaption>
+                <figcaption className="mt-3 text-sm text-muted">{c.mainCaption}</figcaption>
               </figure>
               <figure className="card mx-auto w-full max-w-[15rem] p-4">
                 <Img shot={p.cover.mobile} sizes="(min-width: 768px) 208px, 60vw" className="shot rounded-xl" />
-                <figcaption className="mt-3 text-sm text-muted">Inline validation on a phone</figcaption>
+                <figcaption className="mt-3 text-sm text-muted">{c.mobileCaption}</figcaption>
               </figure>
             </div>
             <ul className="mt-8 grid gap-4 sm:grid-cols-3">
@@ -199,7 +212,7 @@ export function ProductCaseStudy({ p, others }: { p: ProductProject; others: Pro
             </div>
           </Section>
 
-          <Section id="design" eyebrow={eyebrow("design")} title="An original, quietly optimistic identity" intro={p.design.voice} className="border-t border-line">
+          <Section id="design" eyebrow={eyebrow("design")} title={c.designTitle} intro={p.design.voice} className="border-t border-line">
             <div className="card p-5">
               <h3 className="text-lg font-semibold">Colour palette</h3>
               <ul className="mt-4 flex flex-wrap gap-4" aria-label="Colour palette">
@@ -262,7 +275,7 @@ export function ProductCaseStudy({ p, others }: { p: ProductProject; others: Pro
             </p>
           </Section>
 
-          <Section id="fixes" eyebrow={eyebrow("fixes")} title="Tested in a real browser, then fixed" intro={p.continuation.intro} className="border-t border-line">
+          <Section id="fixes" eyebrow={eyebrow("fixes")} title={c.fixesTitle} intro={p.continuation.intro} className="border-t border-line">
             <ol className="grid gap-4 md:grid-cols-2">
               {p.continuation.found.map((f, i) => (
                 <li key={f.title} className="card p-5">
@@ -278,10 +291,10 @@ export function ProductCaseStudy({ p, others }: { p: ProductProject; others: Pro
             </ul>
           </Section>
 
-          <Section id="technologies" eyebrow={eyebrow("technologies")} title="Technologies used" intro="No framework, database, paid services or secret keys are needed." className="border-t border-line">
+          <Section id="technologies" eyebrow={eyebrow("technologies")} title="Technologies used" intro={c.technologiesIntro} className="border-t border-line">
             <div className="overflow-x-auto rounded-xl border border-line" tabIndex={0} role="region" aria-label="Technologies table">
               <table className="w-full min-w-[30rem] text-left text-[15px]">
-                <caption className="sr-only">Technologies used in Morrow Forms</caption>
+                <caption className="sr-only">{`Technologies used in ${p.title}`}</caption>
                 <thead className="bg-panel-2">
                   <tr>
                     <th scope="col" className="p-4 font-mono text-xs uppercase tracking-wider text-muted">Area</th>
@@ -359,7 +372,7 @@ export function ProductCaseStudy({ p, others }: { p: ProductProject; others: Pro
                 <div><dt className="font-mono text-xs uppercase tracking-wider text-after">Live app</dt><dd className="mt-1 break-all"><a href={p.links.live} className="text-accent underline" rel="noopener">{p.links.live}</a></dd></div>
                 <div><dt className="font-mono text-xs uppercase tracking-wider text-muted">GitHub repository</dt><dd className="mt-1 break-all"><a href={p.links.repo} className="text-accent underline" rel="noopener">{p.links.repo.replace("https://", "")}</a></dd></div>
               </dl>
-              <p className="mt-6 text-sm text-muted">Everything you create in the live app stays in your own browser. Use example data only.</p>
+              <p className="mt-6 text-sm text-muted">{c.linksNote}</p>
             </div>
             <div className="relative mt-6 overflow-hidden rounded-2xl border border-line-strong bg-panel p-6 sm:p-8">
               <div aria-hidden className="cta-glow pointer-events-none absolute inset-0" />

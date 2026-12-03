@@ -11,6 +11,7 @@ Web development case studies, built end to end. Redesign projects include resear
 | 01 | **Kestrel & Key Global Homes**: international real estate | Website redesign | Property search with URL-synced filters, currency and unit conversion, maps, galleries, a validated enquiry form with API, SEO and accessibility | [BEFORE](https://web-development-portfolio-gamma.vercel.app/) · [AFTER](https://after-delta.vercel.app/) | [`projects/01-real-estate`](projects/01-real-estate) |
 | 02 | **Morrow Forms**: form-builder SaaS concept | Original product (browser-only demo) | A dependency-free web app: form builder with live preview, publish and share links, inline validation, response inbox and CSV export, strict CSP | [Live app](https://morrow-forms.vercel.app/) | [`alamgir-ahmed/morrow-forms`](https://github.com/alamgir-ahmed/morrow-forms) (separate repository) |
 | 03 | **Kitaloop**: e-waste website redesign & performance | Performance redesign (fictional brand, benchmarked against a real site) | Redesign of a real e-waste pickup site's scope: payout estimator, 3-step booking with validation, searchable rates; PageSpeed mobile 73 → 100 in same-minute runs | [Live site](https://kitaloop-ewaste-redesign.vercel.app/) | [`alamgir-ahmed/kitaloop-ewaste-redesign`](https://github.com/alamgir-ahmed/kitaloop-ewaste-redesign) (separate repository) |
+| 04 | **Slotwise**: appointment booking SaaS | Original full-stack product (real database) | Next.js + TypeScript + Postgres (Neon): accounts, client and admin roles, booking/rescheduling/cancelling, admin calendar, services, hours, time off, in-app notifications; double-booking blocked by a Postgres exclusion constraint | [Live app](https://slotwise-booking-saas.vercel.app/) | [`alamgir-ahmed/slotwise-booking-saas`](https://github.com/alamgir-ahmed/slotwise-booking-saas) (separate repository) |
 
 ## Portfolio website
 [`portfolio/`](portfolio) is the central portfolio site. It has:
@@ -20,7 +21,7 @@ Web development case studies, built end to end. Redesign projects include resear
 
 It is built with Next.js, TypeScript and Tailwind CSS. New projects are added as data, without changing the pages. See the [portfolio README](portfolio/README.md) for setup, testing and deployment.
 
-The portfolio site has its own, separate test suite in `portfolio/tests/`: 381 browser and accessibility checks plus 11 project-data tests. These are not part of Project 01's 289 checks or the Morrow Forms and Kitaloop repositories' own tests, and the counts should not be added together.
+The portfolio site has its own, separate test suite in `portfolio/tests/`: 433 browser and accessibility checks plus 12 project-data tests. These are not part of Project 01's 289 checks or the Morrow Forms, Kitaloop and Slotwise repositories' own tests, and the counts should not be added together.
 
 The portfolio site is live at https://portfolio-sigma-one-2gn0jugkzy.vercel.app/ (verified 3 December 2026).
 
@@ -54,6 +55,15 @@ The portfolio site is live at https://portfolio-sigma-one-2gn0jugkzy.vercel.app/
 - Static HTML, CSS and one vanilla JS file, built by a dependency-free Node script.
 - Same-minute PageSpeed Insights (3 Dec 2026): reference 73 / 97 / 96 / 92 on mobile, Kitaloop 100 / 100 / 100 / 100 (desktop 75 vs 100).
 - Its own tests: 100 Playwright + axe checks; local Lighthouse 100 on all six pages. Source, audit and results: [`alamgir-ahmed/kitaloop-ewaste-redesign`](https://github.com/alamgir-ahmed/kitaloop-ewaste-redesign).
+
+## Project 04 at a glance
+
+![Slotwise home page](portfolio/public/projects/04-slotwise/desktop-landing-960.webp)
+
+- An original full-stack booking product for a fictional physiotherapy studio: real accounts, a Postgres database (Neon), and client and admin roles.
+- Double-booking is refused by the database itself (exclusion constraint on the appointment's time range, including cleanup buffer): 12 simultaneous requests for one slot → 1 accepted, 11 refused.
+- Live PageSpeed Insights (4 Dec 2026): 100 / 100 / 100 / 100 on mobile and desktop.
+- Its own tests: 11 unit, 17 API integration and 104 browser/axe checks. Source and case study: [`alamgir-ahmed/slotwise-booking-saas`](https://github.com/alamgir-ahmed/slotwise-booking-saas).
 
 ## Repository Structure
 ```
