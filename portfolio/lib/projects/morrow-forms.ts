@@ -234,6 +234,44 @@ export const morrowForms: ProductProject = {
       "The downloaded CSV file on the live site (the export was tested locally)",
     ],
   },
+  psi: {
+    intro:
+      "Google PageSpeed Insights was run once against the live Morrow app's home page, on mobile and desktop. These are Lighthouse lab results from a single emulated page load, not measurements of real users. The screenshots are unedited crops of Google's report, which can be opened on Google's site.",
+    reports: [
+      {
+        page: "Morrow app, home page",
+        url: LIVE,
+        reportUrl: "https://pagespeed.web.dev/analysis/https-morrow-forms-vercel-app/7jlhkphnzvu70xnyz1jn0f",
+        capturedUtc: "3 Dec 2026, 06:24 UTC",
+        capturedLocal: "3 Dec 2026, 14:24 MYT",
+        mobile: {
+          scores: { performance: 100, accessibility: 100, bestPractices: 100, seo: 100 },
+          metrics: { fcp: "0.9 s", lcp: "0.9 s", tbt: "0 ms", cls: "0", si: "2.3 s" },
+          conditions: "Emulated Moto G Power · Slow 4G throttling · Lighthouse 13.6.0",
+          shots: {
+            top: shot("psi-app-mobile-top", "PageSpeed Insights mobile report for the Morrow app home page: report date, tested URL, field-data status and the four category scores."),
+            metrics: shot("psi-app-mobile-metrics", "PageSpeed Insights mobile lab metrics for the Morrow app home page, with the capture time and test conditions."),
+          },
+        },
+        desktop: {
+          scores: { performance: 100, accessibility: 100, bestPractices: 100, seo: 100 },
+          metrics: { fcp: "0.2 s", lcp: "0.2 s", tbt: "0 ms", cls: "0", si: "0.3 s" },
+          conditions: "Emulated desktop · custom throttling · Lighthouse 13.6.0",
+          shots: {
+            top: shot("psi-app-desktop-top", "PageSpeed Insights desktop report for the Morrow app home page: report date, tested URL, field-data status and the four category scores."),
+            metrics: shot("psi-app-desktop-metrics", "PageSpeed Insights desktop lab metrics for the Morrow app home page, with the capture time and test conditions."),
+          },
+        },
+      },
+    ],
+    fieldData:
+      "PageSpeed Insights shows “No Data” for field data: Morrow is a portfolio demo with no real user traffic, so the Chrome UX Report holds no visits for it. Interaction to Next Paint (INP) is measured only from real users, so it is not available. The lab report measures Total Blocking Time (TBT) instead.",
+    disclosures: [
+      "These are lab results from one run per device on 3 December 2026. Scores can vary slightly between runs.",
+      "Only the home page URL was tested. The workspace screens are #-routes of the same page, and their content comes from the visitor's own browser storage, so PageSpeed Insights cannot test them separately.",
+      "Lab data is useful for comparing builds, but it is not a measure of real visitors' experience.",
+    ],
+  },
   limitations: [
     "Data stays in the browser that created it, so a share link only works in that browser profile.",
     "Sign-in is simulated: there are no passwords, accounts or server.",

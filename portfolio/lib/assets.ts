@@ -52,6 +52,10 @@ export const assets: Record<string, AssetVariant[]> = {
   "02-morrow-forms/mobile-overview": [{ src: "/projects/02-morrow-forms/mobile-overview-390.webp", width: 390, height: 844 }, { src: "/projects/02-morrow-forms/mobile-overview-780.webp", width: 780, height: 1688 }],
   "02-morrow-forms/mobile-builder": [{ src: "/projects/02-morrow-forms/mobile-builder-390.webp", width: 390, height: 844 }, { src: "/projects/02-morrow-forms/mobile-builder-780.webp", width: 780, height: 1688 }],
   "02-morrow-forms/mobile-form-errors": [{ src: "/projects/02-morrow-forms/mobile-form-errors-390.webp", width: 390, height: 844 }, { src: "/projects/02-morrow-forms/mobile-form-errors-780.webp", width: 780, height: 1688 }],
+  "02-morrow-forms/psi-app-mobile-top": [{ src: "/projects/02-morrow-forms/psi-app-mobile-top-800.webp", width: 800, height: 346 }, { src: "/projects/02-morrow-forms/psi-app-mobile-top-1565.webp", width: 1565, height: 677 }],
+  "02-morrow-forms/psi-app-mobile-metrics": [{ src: "/projects/02-morrow-forms/psi-app-mobile-metrics-800.webp", width: 800, height: 271 }, { src: "/projects/02-morrow-forms/psi-app-mobile-metrics-1565.webp", width: 1565, height: 530 }],
+  "02-morrow-forms/psi-app-desktop-top": [{ src: "/projects/02-morrow-forms/psi-app-desktop-top-800.webp", width: 800, height: 346 }, { src: "/projects/02-morrow-forms/psi-app-desktop-top-1565.webp", width: 1565, height: 677 }],
+  "02-morrow-forms/psi-app-desktop-metrics": [{ src: "/projects/02-morrow-forms/psi-app-desktop-metrics-800.webp", width: 800, height: 271 }, { src: "/projects/02-morrow-forms/psi-app-desktop-metrics-1565.webp", width: 1565, height: 530 }],
   // About page portrait: a crop of the owner's photo (head and shoulders, 4:5). Not retouched; background kept.
   "about/portrait": [{ src: "/about/alamgir-ahmed-portrait-v2-400.webp", width: 400, height: 500 }, { src: "/about/alamgir-ahmed-portrait-v2-680.webp", width: 680, height: 850 }],
 };
