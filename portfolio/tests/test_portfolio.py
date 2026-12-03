@@ -16,7 +16,8 @@ from playwright.sync_api import sync_playwright
 BASE = sys.argv[1].rstrip("/") if len(sys.argv) > 1 else "http://localhost:3000"
 AXE = open(sys.argv[2] if len(sys.argv) > 2 else "node_modules/axe-core/axe.min.js").read()
 CASE = "/projects/kestrel-key-real-estate-redesign"
-PAGES = {"/": "/", "/work": "/work", "/about": "/about", "/contact": "/contact", CASE: CASE}
+MORROW = "/projects/morrow-forms"
+PAGES = {"/": "/", "/work": "/work", "/about": "/about", "/contact": "/contact", CASE: CASE, MORROW: MORROW}
 WIDTHS = [375, 768, 1024, 1440]
 
 results = []
@@ -226,7 +227,11 @@ with sync_playwright() as pw:
     check("Home: supporting line shown", "Building modern web experiences and exploring AI\u2011powered solutions." in page.locator("main").inner_text())
     home_h2 = [h.inner_text().strip() for h in page.locator("main h2").all()]
     check("Home: sections in order (What I build, Selected work, Skills, How I work, What you can expect, CTA)", len(home_h2) == 6, " | ".join(home_h2))
-    check("Home: one card per featured project", page.locator("section[aria-labelledby=work-title] article").count() == 1)
+    home_cards = page.locator("section[aria-labelledby=work-title] article")
+    check("Home: one card per featured project (2)", home_cards.count() == 2, str(home_cards.count()))
+    check("Home: Kestrel Key first, Morrow Forms second", home_cards.nth(0).locator(f"a[href='{CASE}']").count() == 1 and home_cards.nth(1).locator(f"a[href='{MORROW}']").count() == 1)
+    check("Home: hero still shows Kestrel Key (BEFORE/AFTER)", page.locator(f"section[aria-labelledby=hero-title] a[href='{CASE}']").count() == 1)
+    check("Home: Morrow card has no BEFORE/AFTER labels", not re.search(r"\b(BEFORE|AFTER)\b", home_cards.nth(1).inner_text()) and "original product concept" in home_cards.nth(1).inner_text())
     check("Home: hero BEFORE and AFTER images load eagerly", page.evaluate("[...document.querySelectorAll('section[aria-labelledby=hero-title] img')].every(i => i.loading === 'eager' && i.complete && i.naturalWidth > 0)"))
     exp = page.locator("section[aria-labelledby=expect-title] li")
     check("Home: 4 'What you can expect' points, each with an evidence link", exp.count() == 4 and all(exp.nth(i).locator("a").count() == 1 for i in range(4)))
@@ -234,11 +239,43 @@ with sync_playwright() as pw:
     check("Home: no Upwork link in the main content", page.locator("main a[href*='upwork.com']").count() == 0)
     page.goto(BASE + "/work", wait_until="networkidle")
     cards = page.locator("section[aria-label='All projects'] article")
-    check("Work: one card per published project (1)", cards.count() == 1, str(cards.count()))
-    check("Work: card shows category, title and a case-study link", "Website redesign" in cards.first.inner_text() and cards.first.locator(f"a[href='{CASE}']").count() == 1)
-    check("Work: category filter hidden with a single category", page.get_by_role("group", name="Filter projects by category").count() == 0)
+    check("Work: one card per published project (2)", cards.count() == 2, str(cards.count()))
+    kc = cards.filter(has=page.locator(f"a[href='{CASE}']"))
+    mc = cards.filter(has=page.locator(f"a[href='{MORROW}']"))
+    check("Work: Kestrel card shows its category and case-study link", kc.count() == 1 and "Website redesign" in kc.inner_text())
+    check("Work: Morrow card shows its category and case-study link", mc.count() == 1 and "SaaS product" in mc.inner_text())
+    flt = page.get_by_role("group", name="Filter projects by category")
+    check("Work: category filter shown with two categories", flt.count() == 1 and [b.inner_text().strip() for b in flt.get_by_role("button").all()] == ["All", "SaaS product", "Website redesign"])
+    flt.get_by_role("button", name="SaaS product").click()
+    page.wait_for_url(re.compile(r"category=SaaS"))
+    page.wait_for_timeout(300)
+    check("Work: 'SaaS product' filter shows Morrow only, is pressed and is kept in the URL",
+          cards.count() == 1 and mc.count() == 1 and flt.get_by_role("button", name="SaaS product").get_attribute("aria-pressed") == "true")
+    flt.get_by_role("button", name="All").click()
+    page.wait_for_timeout(300)
+    check("Work: 'All' shows both projects again", cards.count() == 2 and "category=" not in page.url)
+    page.goto(BASE + "/work?category=Website%20redesign", wait_until="networkidle")
+    check("Work: ?category=Website redesign shows Kestrel only", page.locator("section[aria-label='All projects'] article").count() == 1 and page.locator(f"section[aria-label='All projects'] a[href='{CASE}']").count() == 1)
     page.goto(BASE + "/work?category=Nope", wait_until="networkidle")
-    check("Work: unknown ?category= still lists every project", page.locator("section[aria-label='All projects'] article").count() == 1)
+    check("Work: unknown ?category= still lists every project", page.locator("section[aria-label='All projects'] article").count() == 2)
+
+    # 3c2. Morrow Forms product case study (no BEFORE/AFTER)
+    page.goto(BASE + MORROW, wait_until="networkidle")
+    art = page.locator("main > article")
+    toc_ids = page.evaluate("[...document.querySelectorAll(\"nav[aria-label='On this page'] a\")].map(a => a.getAttribute('href').slice(1))")
+    check("Morrow: 13 contents links (no PageSpeed yet), each with a matching section", len(toc_ids) == 13 and all(page.locator(f"section[id='{i}']").count() == 1 for i in toc_ids), ",".join(toc_ids))
+    check("Morrow: no BEFORE/AFTER comparison or labels", page.get_by_role("slider").count() == 0 and not re.search(r"\b(BEFORE|AFTER)\b", art.inner_text()))
+    hdr = page.locator("main > article > header").inner_text()
+    check("Morrow: conceptual-project and browser-only disclosures at the top", "Self-initiated conceptual project" in hdr and "Browser-only demo" in hdr and "localStorage" in hdr)
+    check("Morrow: live app and repo links", page.locator("main a[href='https://morrow-forms.vercel.app/']").count() >= 3 and page.locator("main a[href='https://github.com/alamgir-ahmed/morrow-forms']").count() >= 2)
+    check("Morrow: product tour has 6 features with screenshots", page.locator("#tour article").count() == 6 and page.locator("#tour article img").count() == 6)
+    check("Morrow: 10 bugs listed in 'Found and fixed'", page.locator("#fixes ol > li").count() == 10)
+    check("Morrow: limitations section names the localStorage limit", "share link only works in that browser profile" in page.locator("#limitations").inner_text())
+    check("Morrow: no PageSpeed section until live reports exist", page.locator("#pagespeed").count() == 0)
+    check("Morrow: 'More case studies' links to Kestrel Key", page.locator(f"nav[aria-labelledby=more-work-title] a[href='{CASE}']").count() == 1)
+    check("Morrow: Open Graph image is the Morrow cover", "02-morrow-forms/cover" in (page.locator("meta[property='og:image']").first.get_attribute("content") or ""))
+    page.goto(BASE + CASE, wait_until="networkidle")
+    check("Kestrel: 'More case studies' links to Morrow Forms", page.locator(f"nav[aria-labelledby=more-work-title] a[href='{MORROW}']").count() == 1)
     # 3d. About page: photo, honest timeline and skill labels, no repetition of Home
     page.goto(BASE + "/about", wait_until="networkidle")
     main_text = page.locator("main").inner_text()
@@ -380,7 +417,7 @@ with sync_playwright() as pw:
 
     # 9. SEO files
     sm = urllib.request.urlopen(BASE + "/sitemap.xml").read().decode()
-    check("sitemap.xml lists 5 pages (Home, Work, About, Contact, case study)", sm.count("<loc>") == 5 and all(p in sm for p in ["/work<", "/about<", "/contact<", CASE]), str(sm.count("<loc>")))
+    check("sitemap.xml lists 6 pages (Home, Work, About, Contact, 2 case studies)", sm.count("<loc>") == 6 and all(p in sm for p in ["/work<", "/about<", "/contact<", CASE, MORROW]), str(sm.count("<loc>")))
     rb = urllib.request.urlopen(BASE + "/robots.txt").read().decode()
     check("robots.txt allows crawling and names the sitemap", "Allow: /" in rb and "sitemap.xml" in rb)
     check("Open Graph image served", status("/opengraph-image.jpg") == 200)

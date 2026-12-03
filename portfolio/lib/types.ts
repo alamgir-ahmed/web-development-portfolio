@@ -60,7 +60,12 @@ export type PsiReport = {
 
 export type TestSuite = { name: string; checks: string };
 
-export type Project = {
+/**
+ * A website redesign case study with a conceptual BEFORE site and a rebuilt AFTER site.
+ * `format` can be left out: a project without it is a redesign.
+ */
+export type RedesignProject = {
+  format?: "redesign";
   slug: string;
   number: string;
   /** false hides the project everywhere (pages, gallery, sitemap). Use it for drafts. */
@@ -113,3 +118,66 @@ export type Project = {
     beforeComparison: string;
   };
 };
+
+/** An original product (e.g. a SaaS web app) built from scratch. It has no BEFORE site and no redesign comparison. */
+export type ProductProject = {
+  format: "product";
+  slug: string;
+  number: string;
+  /** false hides the project everywhere (pages, gallery, sitemap). Use it for drafts. */
+  published: boolean;
+  /** Position in Home's "Selected work" (1 = first). Leave it out to show the project on /work only. */
+  featured?: number;
+  category: string;
+  title: string;
+  tagline: string;
+  sector: string;
+  year: string;
+  kind: string;
+  summary: string;
+  /** `main` is the desktop screen used on cards; `mobile` is shown beside it where there is room. */
+  cover: { main: Shot; mobile: Shot };
+  tags: string[];
+  highlights: { value: string; label: string }[];
+  links: { live: string; repo: string };
+  role: string;
+  stack: string;
+  disclosure: string;
+  /** The browser-only / demo limitation, shown in the page header and the Limitations section. */
+  demoNotice: string;
+  overview: string[];
+  problem: { statement: string; audience: { title: string; text: string }[]; needs: string[] };
+  research: {
+    intro: string;
+    competitors: { name: string; strengths: string; opportunity: string }[];
+    sources: Link[];
+    takeaway: string;
+  };
+  scope: { journey: string[]; inScope: string[]; outOfScope: string };
+  design: { voice: string; palette: { name: string; hex: string }[]; type: string; layout: string[] };
+  tour: Feature[];
+  architecture: {
+    intro: string;
+    modules: { name: string; role: string }[];
+    dataModel: string;
+    security: string[];
+    productionPath: string;
+  };
+  continuation: { intro: string; found: { title: string; fix: string }[]; ownQa: string[] };
+  technologies: { area: string; used: string }[];
+  testing: { date: string; rows: { check: string; result: string }[]; live: string[]; notTested: string[] };
+  limitations: string[];
+  /** Live PageSpeed Insights evidence. Optional: the section only appears when reports exist. */
+  psi?: { intro: string; reports: PsiReport[]; fieldData: string; disclosures: string[] };
+};
+
+export type Project = RedesignProject | ProductProject;
+
+export function isProduct(p: Project): p is ProductProject {
+  return p.format === "product";
+}
+
+/** The main screenshot used on cards for either kind of project. */
+export function coverShot(p: Project): Shot {
+  return isProduct(p) ? p.cover.main : p.cover.after;
+}

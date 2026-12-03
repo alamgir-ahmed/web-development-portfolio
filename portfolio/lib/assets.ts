@@ -40,6 +40,18 @@ export const assets: Record<string, AssetVariant[]> = {
   "01-real-estate/psi-property-desktop-metrics": [{ src: "/projects/01-real-estate/psi-property-desktop-metrics-800.webp", width: 800, height: 262 }, { src: "/projects/01-real-estate/psi-property-desktop-metrics-1565.webp", width: 1565, height: 513 }],
   "01-real-estate/cover-after": [{ src: "/projects/01-real-estate/cover-after-640.webp", width: 640, height: 400 }, { src: "/projects/01-real-estate/cover-after-1200.webp", width: 1200, height: 750 }],
   "01-real-estate/cover-before": [{ src: "/projects/01-real-estate/cover-before-640.webp", width: 640, height: 400 }, { src: "/projects/01-real-estate/cover-before-1200.webp", width: 1200, height: 750 }],
+  // Project 02, Morrow Forms: real screenshots of the running app (docs/screenshots in the morrow-forms repo).
+  "02-morrow-forms/cover": [{ src: "/projects/02-morrow-forms/cover-640.webp", width: 640, height: 400 }, { src: "/projects/02-morrow-forms/cover-1200.webp", width: 1200, height: 750 }],
+  "02-morrow-forms/desktop-landing": [{ src: "/projects/02-morrow-forms/desktop-landing-960.webp", width: 960, height: 600 }, { src: "/projects/02-morrow-forms/desktop-landing-1440.webp", width: 1440, height: 900 }],
+  "02-morrow-forms/desktop-overview": [{ src: "/projects/02-morrow-forms/desktop-overview-960.webp", width: 960, height: 600 }, { src: "/projects/02-morrow-forms/desktop-overview-1440.webp", width: 1440, height: 900 }],
+  "02-morrow-forms/desktop-builder": [{ src: "/projects/02-morrow-forms/desktop-builder-960.webp", width: 960, height: 600 }, { src: "/projects/02-morrow-forms/desktop-builder-1440.webp", width: 1440, height: 900 }],
+  "02-morrow-forms/desktop-share": [{ src: "/projects/02-morrow-forms/desktop-share-960.webp", width: 960, height: 600 }, { src: "/projects/02-morrow-forms/desktop-share-1440.webp", width: 1440, height: 900 }],
+  "02-morrow-forms/desktop-public-form": [{ src: "/projects/02-morrow-forms/desktop-public-form-960.webp", width: 960, height: 600 }, { src: "/projects/02-morrow-forms/desktop-public-form-1440.webp", width: 1440, height: 900 }],
+  "02-morrow-forms/desktop-responses": [{ src: "/projects/02-morrow-forms/desktop-responses-960.webp", width: 960, height: 600 }, { src: "/projects/02-morrow-forms/desktop-responses-1440.webp", width: 1440, height: 900 }],
+  "02-morrow-forms/mobile-landing": [{ src: "/projects/02-morrow-forms/mobile-landing-390.webp", width: 390, height: 844 }, { src: "/projects/02-morrow-forms/mobile-landing-780.webp", width: 780, height: 1688 }],
+  "02-morrow-forms/mobile-overview": [{ src: "/projects/02-morrow-forms/mobile-overview-390.webp", width: 390, height: 844 }, { src: "/projects/02-morrow-forms/mobile-overview-780.webp", width: 780, height: 1688 }],
+  "02-morrow-forms/mobile-builder": [{ src: "/projects/02-morrow-forms/mobile-builder-390.webp", width: 390, height: 844 }, { src: "/projects/02-morrow-forms/mobile-builder-780.webp", width: 780, height: 1688 }],
+  "02-morrow-forms/mobile-form-errors": [{ src: "/projects/02-morrow-forms/mobile-form-errors-390.webp", width: 390, height: 844 }, { src: "/projects/02-morrow-forms/mobile-form-errors-780.webp", width: 780, height: 1688 }],
   // About page portrait: a crop of the owner's photo (head and shoulders, 4:5). Not retouched; background kept.
   "about/portrait": [{ src: "/about/alamgir-ahmed-portrait-v2-400.webp", width: 400, height: 500 }, { src: "/about/alamgir-ahmed-portrait-v2-680.webp", width: 680, height: 850 }],
 };

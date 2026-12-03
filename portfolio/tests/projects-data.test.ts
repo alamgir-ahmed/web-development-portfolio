@@ -3,11 +3,12 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { MAX_FEATURED, projects, publishedProjects, selectCategories, selectFeatured, selectPublished } from "../lib/projects.ts";
-import type { Project } from "../lib/types.ts";
+import { coverShot, isProduct, type Project } from "../lib/types.ts";
 
-// Test fixtures: copies of the real project with only the fields under test changed.
+// Test fixtures: copies of a real project with only the shared fields under test changed.
+type Shared = Partial<Pick<Project, "published" | "featured" | "category">>;
 const base = projects[0];
-const make = (slug: string, extra: Partial<Project>): Project => ({ ...base, slug, ...extra });
+const make = (slug: string, extra: Shared): Project => ({ ...base, slug, ...extra });
 
 test("draft projects are hidden from the published list", () => {
   const list = [make("a", { published: true }), make("b", { published: false })];
@@ -45,4 +46,31 @@ test("real data: slugs are unique and every project has a category", () => {
 test("real data: Project 01 is published and featured first", () => {
   assert.ok(publishedProjects.some((p) => p.slug === "kestrel-key-real-estate-redesign"));
   assert.equal(selectFeatured(projects)[0]?.slug, "kestrel-key-real-estate-redesign");
+});
+
+test("real data: Project 02 (Morrow Forms) is a published product, featured second", () => {
+  const morrow = projects.find((p) => p.slug === "morrow-forms");
+  assert.ok(morrow && morrow.published, "Morrow Forms is published");
+  assert.ok(isProduct(morrow), "Morrow Forms uses the product format");
+  assert.deepEqual(selectFeatured(projects).map((p) => p.slug), ["kestrel-key-real-estate-redesign", "morrow-forms"]);
+});
+
+test("real data: Kestrel Key stays a redesign with BEFORE and AFTER links", () => {
+  const kestrel = projects.find((p) => p.slug === "kestrel-key-real-estate-redesign")!;
+  assert.ok(!isProduct(kestrel));
+  if (!isProduct(kestrel)) {
+    assert.ok(kestrel.links.before.startsWith("https://") && kestrel.links.after.startsWith("https://"));
+    assert.equal(coverShot(kestrel), kestrel.cover.after);
+  }
+});
+
+test("real data: two categories, so the Work filter is shown", () => {
+  assert.deepEqual([...selectCategories(projects)].sort(), ["SaaS product", "Website redesign"]);
+});
+
+test("real data: a product project has no BEFORE/AFTER fields", () => {
+  for (const p of projects.filter(isProduct)) {
+    assert.ok(!("before" in p.cover) && !("before" in p.links) && !("comparisons" in p), `${p.slug} mixes in redesign fields`);
+    assert.ok(p.demoNotice.length > 40, `${p.slug} states its demo limitations`);
+  }
 });

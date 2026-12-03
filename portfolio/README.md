@@ -2,7 +2,7 @@
 
 The central portfolio website: a home page with selected work, a Work page listing every published project, one case-study page per project, About and Contact pages, and a custom 404 page.
 
-> Every case study is a **self-initiated conceptual project**. The businesses, listings and people in them are fictional.
+> Every case study is a **self-initiated conceptual project**. The businesses, products, listings and people in them are fictional.
 
 ## Tech stack
 - **Framework:** Next.js 16 (App Router, fully static pages), React 19 and TypeScript.
@@ -30,10 +30,12 @@ portfolio/
 │   ├── home.ts                   Home page text (hero, services, approach, expectations)
 │   ├── projects.ts               Project list and helpers (published, featured, categories)
 │   ├── nav.ts                    Main navigation (header, mobile menu, footer)
-│   ├── projects/real-estate.ts   Project 01 content
-│   ├── types.ts                  The Project type every case study follows
+│   ├── projects/real-estate.ts   Project 01 content (redesign)
+│   ├── projects/morrow-forms.ts  Project 02 content (original product)
+│   ├── types.ts                  Project types: RedesignProject and ProductProject
 │   └── assets.ts                 Image list (file names and sizes)
 ├── public/projects/01-real-estate/   WebP screenshots for Project 01
+├── public/projects/02-morrow-forms/  WebP screenshots for Project 02 (from the morrow-forms repo's docs/screenshots)
 ├── public/about/                 About portrait (crop of the owner's photo, 400 and 680 px WebP)
 └── tests/
     ├── test_portfolio.py         Browser tests (Playwright + axe-core)
@@ -64,7 +66,9 @@ Quality checks: `npm run typecheck`, `npm run lint` and `npm run test:data` (the
 ## Adding a project (Project 02 and later)
 1. Put the project's WebP screenshots in `public/projects/<folder>/`.
 2. Add one entry per image to `lib/assets.ts`. Each entry gives the file name, width and height for every size.
-3. Create `lib/projects/<name>.ts` that exports a `Project` object. Use `lib/projects/real-estate.ts` as the template; TypeScript reports any missing field.
+3. Create `lib/projects/<name>.ts` that exports a `Project` object. There are two formats; TypeScript reports any missing field:
+   - a **website redesign** (`RedesignProject`, with BEFORE/AFTER sites): use `lib/projects/real-estate.ts` as the template;
+   - an **original product** (`ProductProject`, `format: "product"`, no BEFORE/AFTER): use `lib/projects/morrow-forms.ts` as the template. Its page is rendered by `components/case-study/ProductCaseStudy.tsx`, and its PageSpeed section appears only once `psi` reports are added.
 4. Add the project to the list in `lib/projects.ts`. Put the newest project first.
 5. In the project file, set:
    - `published: true` to show it (`false` keeps it as a hidden draft);
@@ -81,6 +85,7 @@ These update automatically:
 ## Screenshots
 The images are resized WebP copies of the approved Step 8.2 screenshots. Each image is available in one or two widths.
 - **Site screenshots:** taken from the production builds of the Kestrel & Key BEFORE and AFTER sites.
+- **Morrow Forms screenshots:** taken from the running Morrow Forms app (desktop 1440 × 900 and an emulated 390 × 844 phone), copied from that repository's `docs/screenshots/` and resized.
 - **PageSpeed screenshots:** cropped from Google PageSpeed Insights reports of the live AFTER site.
 
 The images are not edited apart from cropping and resizing.
@@ -91,9 +96,9 @@ The images are not edited apart from cropping and resizing.
 - **Fonts:** Space Grotesk and Inter are under the SIL Open Font License.
 
 ## Testing
-**Latest result (3 December 2026, local production build, navigation scroll fix): 257/257 browser checks passed, plus 5/5 project-data tests.**
+**Latest result (3 December 2026, local production build, Project 02 added): 323/323 browser checks passed, plus 9/9 project-data tests.**
 
-This suite tests only the portfolio website. It is separate from the 289 checks for Project 01's BEFORE and AFTER sites, which live in `projects/01-real-estate/tests/`. The two counts should not be added together.
+This suite tests only the portfolio website. It is separate from the 289 checks for Project 01's BEFORE and AFTER sites, which live in `projects/01-real-estate/tests/`, and from Morrow Forms' own tests in its repository. The counts should not be added together.
 
 ```bash
 npm run build && npm start              # in one terminal (port 3000)

@@ -6,14 +6,14 @@ import { ArrowRight, ArrowUpRight } from "@/components/icons";
 import { approach, expectations, hero, services } from "@/lib/home";
 import { skills } from "@/lib/profile";
 import { featuredProjects, projectPath, publishedProjects } from "@/lib/projects";
-import type { Project } from "@/lib/types";
+import { isProduct, type Project } from "@/lib/types";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 /** Where each "What you can expect" point links to, in the featured case study. */
 function evidenceLink(p: Project, kind: (typeof expectations)[number]["evidence"]) {
   switch (kind) {
-    case "after": return { href: p.links.after, label: "Try the live demo", external: true };
+    case "after": return { href: isProduct(p) ? p.links.live : p.links.after, label: "Try the live demo", external: true };
     case "repo": return { href: p.links.repo, label: "Read the source code", external: true };
     case "testing": return { href: `${projectPath(p)}#testing`, label: "See the test results", external: false };
     case "pagespeed": return { href: `${projectPath(p)}#pagespeed`, label: "See the PageSpeed reports", external: false };
@@ -52,7 +52,7 @@ export default function Home() {
             </div>
           </div>
 
-          {lead && (
+          {lead && !isProduct(lead) && (
             <figure className="relative mx-auto w-full max-w-xl lg:max-w-none">
               <div className="relative">
                 <div className="rounded-2xl border border-line-strong bg-panel p-2.5 shadow-[0_30px_80px_-20px_rgb(0_0_0/0.8)] sm:p-3">
@@ -115,7 +115,7 @@ export default function Home() {
               <p className="eyebrow">Selected work</p>
               <h2 id="work-title" className="mt-4 text-3xl font-semibold md:text-[2.75rem]">{featuredTitle}</h2>
               <p className="mt-4 max-w-xl text-lg text-muted">
-                Live BEFORE and AFTER demos, public source code and a full write-up of every decision and test.
+                Live demos, public source code and a full write-up of every decision and test.
               </p>
             </div>
             <Link href="/work" className="group inline-flex items-center gap-2 rounded-full border border-line-strong px-5 py-3 font-medium transition-colors hover:border-accent">

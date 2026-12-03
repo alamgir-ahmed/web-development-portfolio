@@ -7,7 +7,7 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Work",
-  description: `Website projects by ${site.name}, each with live demos, public source code and a written case study with real test results.`,
+  description: `Websites and web apps by ${site.name}, each with live demos, public source code and a written case study with real test results.`,
   alternates: { canonical: "/work" },
 };
 

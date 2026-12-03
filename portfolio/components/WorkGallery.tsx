@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Img } from "./Img";
 import { ArrowRight } from "./icons";
-import type { Project } from "@/lib/types";
+import { coverShot, type Project } from "@/lib/types";
 
 type Props = { projects: Project[]; categories: string[] };
 
@@ -72,7 +72,7 @@ function WorkCard({ project: p, wide = false, priority = false }: { project: Pro
       <div className={`border-b border-line bg-panel-2 p-4 sm:p-5 ${wide ? "lg:border-b-0 lg:border-r lg:p-8" : ""}`}>
         <div className="overflow-hidden rounded-lg">
           <Img
-            shot={p.cover.after}
+            shot={coverShot(p)}
             sizes={wide ? "(min-width: 1216px) 600px, (min-width: 1024px) 55vw, calc(100vw - 4.5rem)" : "(min-width: 1216px) 548px, (min-width: 768px) calc(50vw - 4rem), calc(100vw - 4.5rem)"}
             className="shot transition-transform duration-500 group-hover:scale-[1.02] motion-reduce:transition-none"
             priority={priority}

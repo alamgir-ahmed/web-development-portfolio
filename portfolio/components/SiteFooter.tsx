@@ -47,7 +47,7 @@ export function SiteFooter() {
       <div className="border-t border-line">
         <div className="container-page flex flex-col gap-2 py-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
           <p className="max-w-2xl">
-            Every case study on this site is a self-initiated conceptual project. The businesses, listings and people in them are fictional.
+            Every case study on this site is a self-initiated conceptual project. The businesses, products, listings and people in them are fictional.
           </p>
           <p className="shrink-0">© {year} {site.name}</p>
         </div>
