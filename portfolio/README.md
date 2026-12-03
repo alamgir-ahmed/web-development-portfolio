@@ -32,9 +32,11 @@ portfolio/
 │   ├── nav.ts                    Main navigation (header, mobile menu, footer)
 │   ├── projects/real-estate.ts   Project 01 content (redesign)
 │   ├── projects/morrow-forms.ts  Project 02 content (original product)
+│   ├── projects/kitaloop.ts      Project 03 content (performance redesign; code in alamgir-ahmed/kitaloop-ewaste-redesign)
 │   ├── types.ts                  Project types: RedesignProject and ProductProject
 │   └── assets.ts                 Image list (file names and sizes)
 ├── public/projects/01-real-estate/   WebP screenshots for Project 01
+├── public/projects/03-kitaloop/      WebP screenshots for Project 03 (live redesign, reference site captured 3 Dec 2026, cropped PageSpeed reports)
 ├── public/projects/02-morrow-forms/  WebP screenshots for Project 02 (from the morrow-forms repo's docs/screenshots)
 ├── public/about/                 About portrait (crop of the owner's photo, 400 and 680 px WebP)
 └── tests/
@@ -69,6 +71,7 @@ Quality checks: `npm run typecheck`, `npm run lint` and `npm run test:data` (the
 3. Create `lib/projects/<name>.ts` that exports a `Project` object. There are two formats; TypeScript reports any missing field:
    - a **website redesign** (`RedesignProject`, with BEFORE/AFTER sites): use `lib/projects/real-estate.ts` as the template;
    - an **original product** (`ProductProject`, `format: "product"`, no BEFORE/AFTER): use `lib/projects/morrow-forms.ts` as the template. Its page is rendered by `components/case-study/ProductCaseStudy.tsx`, and its PageSpeed section appears only once `psi` reports are added.
+   - a **performance redesign benchmarked against a real reference site** (`PerformanceProject`, `format: "performance"`): use `lib/projects/kitaloop.ts` as the template. Its page is rendered by `components/case-study/PerformanceCaseStudy.tsx` (scoreboard, reference audit, side-by-side screenshots, both PageSpeed reports).
 4. Add the project to the list in `lib/projects.ts`. Put the newest project first.
 5. In the project file, set:
    - `published: true` to show it (`false` keeps it as a hidden draft);
@@ -96,7 +99,7 @@ The images are not edited apart from cropping and resizing.
 - **Fonts:** Space Grotesk and Inter are under the SIL Open Font License.
 
 ## Testing
-**Latest result (3 December 2026, local production build, Project 02 added): 323/323 browser checks passed, plus 9/9 project-data tests.**
+**Latest result (3 December 2026, local production build, Project 03 added): 381/381 browser checks passed, plus 11/11 project-data tests.**
 
 This suite tests only the portfolio website. It is separate from the 289 checks for Project 01's BEFORE and AFTER sites, which live in `projects/01-real-estate/tests/`, and from Morrow Forms' own tests in its repository. The counts should not be added together.
 

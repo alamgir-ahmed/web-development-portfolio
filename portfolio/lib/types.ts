@@ -43,7 +43,7 @@ export type PsiResult = {
   scores: { performance: number; accessibility: number; bestPractices: number; seo: number };
   metrics: { fcp: string; lcp: string; tbt: string; cls: string; si: string };
   /** Text values (e.g. "good", "needs work") come straight from the report's colour coding. */
-  flags?: Partial<Record<"fcp" | "lcp" | "tbt" | "cls" | "si", "average">>;
+  flags?: Partial<Record<"fcp" | "lcp" | "tbt" | "cls" | "si", "average" | "poor">>;
   conditions: string;
   shots: { top: Shot; metrics: Shot };
 };
@@ -171,13 +171,63 @@ export type ProductProject = {
   psi?: { intro: string; reports: PsiReport[]; fieldData: string; disclosures: string[] };
 };
 
-export type Project = RedesignProject | ProductProject;
+/**
+ * A redesign benchmarked against a REAL reference website (not deployed by me, not affiliated).
+ * The new site uses a fictional brand; the story is measured improvement (PageSpeed) plus UX fixes.
+ */
+export type PerformanceProject = {
+  format: "performance";
+  slug: string;
+  number: string;
+  published: boolean;
+  featured?: number;
+  category: string;
+  title: string;
+  tagline: string;
+  sector: string;
+  year: string;
+  kind: string;
+  summary: string;
+  /** `after` is the new site; `reference` is the real site it was benchmarked against. */
+  cover: { after: Shot; reference: Shot };
+  tags: string[];
+  highlights: { value: string; label: string }[];
+  links: { live: string; repo: string; reference: string };
+  role: string;
+  stack: string;
+  disclosure: string;
+  overview: string[];
+  /** One row per measured value, reference vs new site, from the same-minute PageSpeed runs. */
+  scoreboard: { intro: string; rows: { metric: string; reference: string; after: string }[]; weight: { metric: string; reference: string; after: string }[] };
+  reference: { intro: string; stack: string; works: string[]; findings: { title: string; text: string; shot?: Shot }[] };
+  strategy: { title: string; points: string[] }[];
+  palette: { name: string; hex: string }[];
+  type: string;
+  comparisons: { label: string; reference: Shot; after: Shot; note: string; phone?: boolean }[];
+  features: Feature[];
+  techniques: { title: string; text: string }[];
+  technologies: { area: string; used: string }[];
+  testing: { date: string; rows: { check: string; result: string }[]; live: string[]; notTested: string[] };
+  psi: { intro: string; reports: PsiReport[]; fieldData: string; disclosures: string[] };
+  limitations: string[];
+};
+
+export type Project = RedesignProject | ProductProject | PerformanceProject;
 
 export function isProduct(p: Project): p is ProductProject {
   return p.format === "product";
 }
 
-/** The main screenshot used on cards for either kind of project. */
+export function isPerformance(p: Project): p is PerformanceProject {
+  return p.format === "performance";
+}
+
+/** The main screenshot used on cards for any kind of project. */
 export function coverShot(p: Project): Shot {
   return isProduct(p) ? p.cover.main : p.cover.after;
+}
+
+/** The project's live demo (the AFTER site for a redesign). */
+export function liveUrl(p: Project): string {
+  return isProduct(p) || isPerformance(p) ? p.links.live : p.links.after;
 }

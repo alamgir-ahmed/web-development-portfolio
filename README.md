@@ -10,6 +10,7 @@ Web development case studies, built end to end. Redesign projects include resear
 |---|---|---|---|---|---|
 | 01 | **Kestrel & Key Global Homes**: international real estate | Website redesign | Property search with URL-synced filters, currency and unit conversion, maps, galleries, a validated enquiry form with API, SEO and accessibility | [BEFORE](https://web-development-portfolio-gamma.vercel.app/) · [AFTER](https://after-delta.vercel.app/) | [`projects/01-real-estate`](projects/01-real-estate) |
 | 02 | **Morrow Forms**: form-builder SaaS concept | Original product (browser-only demo) | A dependency-free web app: form builder with live preview, publish and share links, inline validation, response inbox and CSV export, strict CSP | [Live app](https://morrow-forms.vercel.app/) | [`alamgir-ahmed/morrow-forms`](https://github.com/alamgir-ahmed/morrow-forms) (separate repository) |
+| 03 | **Kitaloop**: e-waste website redesign & performance | Performance redesign (fictional brand, benchmarked against a real site) | Redesign of a real e-waste pickup site's scope: payout estimator, 3-step booking with validation, searchable rates; PageSpeed mobile 73 → 100 in same-minute runs | [Live site](https://kitaloop-ewaste-redesign.vercel.app/) | [`alamgir-ahmed/kitaloop-ewaste-redesign`](https://github.com/alamgir-ahmed/kitaloop-ewaste-redesign) (separate repository) |
 
 ## Portfolio website
 [`portfolio/`](portfolio) is the central portfolio site. It has:
@@ -19,7 +20,7 @@ Web development case studies, built end to end. Redesign projects include resear
 
 It is built with Next.js, TypeScript and Tailwind CSS. New projects are added as data, without changing the pages. See the [portfolio README](portfolio/README.md) for setup, testing and deployment.
 
-The portfolio site has its own, separate test suite in `portfolio/tests/`: 323 browser and accessibility checks plus 9 project-data tests. These are not part of Project 01's 289 checks or Morrow Forms' own tests, and the counts should not be added together.
+The portfolio site has its own, separate test suite in `portfolio/tests/`: 381 browser and accessibility checks plus 11 project-data tests. These are not part of Project 01's 289 checks or the Morrow Forms and Kitaloop repositories' own tests, and the counts should not be added together.
 
 The portfolio site is live at https://portfolio-sigma-one-2gn0jugkzy.vercel.app/ (verified 3 December 2026).
 
@@ -44,6 +45,15 @@ The portfolio site is live at https://portfolio-sigma-one-2gn0jugkzy.vercel.app/
 - Static HTML, CSS and vanilla JavaScript modules, with no framework, build step or runtime dependencies.
 - **Browser-only demo:** sign-in is simulated and all data stays in the visitor's `localStorage`, so a share link only works in the browser that created the form.
 - Its own tests (3 Dec 2026): 10 unit tests and 107 browser checks passing; local Lighthouse 100 in all four categories. Source and full case study: [`alamgir-ahmed/morrow-forms`](https://github.com/alamgir-ahmed/morrow-forms).
+
+## Project 03 at a glance
+
+![Kitaloop home page](portfolio/public/projects/03-kitaloop/desktop-home-after-960.webp)
+
+- A redesign benchmarked against a real e-waste recycling website (techwastesmsia.my, not affiliated). The new site uses a fictional brand, Kitaloop, with original SVG artwork; forms send nothing.
+- Static HTML, CSS and one vanilla JS file, built by a dependency-free Node script.
+- Same-minute PageSpeed Insights (3 Dec 2026): reference 73 / 97 / 96 / 92 on mobile, Kitaloop 100 / 100 / 100 / 100 (desktop 75 vs 100).
+- Its own tests: 100 Playwright + axe checks; local Lighthouse 100 on all six pages. Source, audit and results: [`alamgir-ahmed/kitaloop-ewaste-redesign`](https://github.com/alamgir-ahmed/kitaloop-ewaste-redesign).
 
 ## Repository Structure
 ```

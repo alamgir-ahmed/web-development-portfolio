@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Img } from "./Img";
 import { ArrowRight } from "./icons";
 import { projectPath } from "@/lib/projects";
-import { isProduct, type Project } from "@/lib/types";
+import { isPerformance, isProduct, type Project } from "@/lib/types";
 
 /** The card used in the project gallery. Every project uses the same layout. */
 export function ProjectCard({ project, headingLevel = 3 }: { project: Project; headingLevel?: 2 | 3 }) {
@@ -18,6 +18,16 @@ export function ProjectCard({ project, headingLevel = 3 }: { project: Project; h
               <div className="absolute -bottom-3 right-0 w-[20%] rotate-[3deg] overflow-hidden rounded-xl border border-line-strong shadow-2xl">
                 <Img shot={project.cover.mobile} sizes="(min-width: 1024px) 120px, 20vw" className="shot rounded-none border-0" />
               </div>
+            </div>
+          ) : isPerformance(project) ? (
+            // Benchmarked redesign: the new site, with the real reference site as a small inset.
+            <div className="relative">
+              <Img shot={project.cover.after} sizes="(min-width: 1024px) 620px, calc(100vw - 5rem)" />
+              <div className="absolute -bottom-3 -left-2 w-[38%] rotate-[-3deg] shadow-2xl sm:-left-3">
+                <Img shot={project.cover.reference} sizes="(min-width: 1024px) 240px, 35vw" />
+                <span className="absolute -top-3 left-2 rounded-full bg-black px-2 py-0.5 font-mono text-[10px] font-semibold tracking-wider text-before">REFERENCE</span>
+              </div>
+              <span className="absolute right-2 top-2 rounded-full bg-black/80 px-2 py-0.5 font-mono text-[10px] font-semibold tracking-wider text-after">REDESIGN</span>
             </div>
           ) : (
           <div className="relative">
@@ -57,7 +67,7 @@ export function ProjectCard({ project, headingLevel = 3 }: { project: Project; h
           <p className="mt-6 inline-flex items-center gap-2 font-medium text-accent">
             Read the case study <ArrowRight className="transition-transform group-hover:translate-x-1 motion-reduce:transition-none" />
           </p>
-          <p className="mt-4 text-xs text-muted">{project.kind} · {isProduct(project) ? "Self-initiated, original product concept" : "Self-initiated, fictional business"}</p>
+          <p className="mt-4 text-xs text-muted">{project.kind} · {isProduct(project) ? "Self-initiated, original product concept" : isPerformance(project) ? "Self-initiated, fictional brand benchmarked against a real site" : "Self-initiated, fictional business"}</p>
         </div>
       </div>
     </article>

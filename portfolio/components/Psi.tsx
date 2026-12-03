@@ -30,7 +30,7 @@ function DeviceResult({ device, result, page }: { device: "Mobile" | "Desktop"; 
         {SCORE_LABELS.map(([k, label]) => (
           <div key={k} className="flex flex-col-reverse items-center justify-end rounded-lg border border-line bg-panel p-2 text-center">
             <dt className="mt-1 text-[11px] leading-tight text-muted sm:text-xs">{label}</dt>
-            <dd className="font-display text-2xl font-semibold text-after sm:text-3xl">{result.scores[k]}</dd>
+            <dd className={`font-display text-2xl font-semibold sm:text-3xl ${result.scores[k] >= 90 ? "text-after" : "text-field"}`}>{result.scores[k]}</dd>
           </div>
         ))}
       </dl>
@@ -40,12 +40,14 @@ function DeviceResult({ device, result, page }: { device: "Mobile" | "Desktop"; 
         <tbody>
           {METRIC_LABELS.map(([k, label]) => {
             const amber = result.flags?.[k] === "average";
+            const red = result.flags?.[k] === "poor";
             return (
               <tr key={k} className="border-t border-line">
                 <th scope="row" className="py-2 pr-3 text-left font-normal text-muted">{label}</th>
-                <td className={`py-2 text-right font-mono font-semibold ${amber ? "text-field" : "text-fg"}`}>
+                <td className={`py-2 text-right font-mono font-semibold ${amber ? "text-field" : red ? "text-before" : "text-fg"}`}>
                   {result.metrics[k]}
                   {amber && <span className="ml-2 rounded bg-field/15 px-1.5 py-0.5 text-[10px] tracking-wider">NEEDS IMPROVEMENT</span>}
+                  {red && <span className="ml-2 rounded bg-before/15 px-1.5 py-0.5 text-[10px] tracking-wider">POOR</span>}
                 </td>
               </tr>
             );

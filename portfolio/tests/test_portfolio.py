@@ -17,7 +17,8 @@ BASE = sys.argv[1].rstrip("/") if len(sys.argv) > 1 else "http://localhost:3000"
 AXE = open(sys.argv[2] if len(sys.argv) > 2 else "node_modules/axe-core/axe.min.js").read()
 CASE = "/projects/kestrel-key-real-estate-redesign"
 MORROW = "/projects/morrow-forms"
-PAGES = {"/": "/", "/work": "/work", "/about": "/about", "/contact": "/contact", CASE: CASE, MORROW: MORROW}
+KITALOOP = "/projects/kitaloop-ewaste-redesign"
+PAGES = {"/": "/", "/work": "/work", "/about": "/about", "/contact": "/contact", CASE: CASE, MORROW: MORROW, KITALOOP: KITALOOP}
 WIDTHS = [375, 768, 1024, 1440]
 
 results = []
@@ -228,7 +229,8 @@ with sync_playwright() as pw:
     home_h2 = [h.inner_text().strip() for h in page.locator("main h2").all()]
     check("Home: sections in order (What I build, Selected work, Skills, How I work, What you can expect, CTA)", len(home_h2) == 6, " | ".join(home_h2))
     home_cards = page.locator("section[aria-labelledby=work-title] article")
-    check("Home: one card per featured project (2)", home_cards.count() == 2, str(home_cards.count()))
+    check("Home: one card per featured project (3)", home_cards.count() == 3, str(home_cards.count()))
+    check("Home: Kitaloop third, labelled REFERENCE/REDESIGN", home_cards.nth(2).locator(f"a[href='{KITALOOP}']").count() == 1 and "REFERENCE" in home_cards.nth(2).inner_text())
     check("Home: Kestrel Key first, Morrow Forms second", home_cards.nth(0).locator(f"a[href='{CASE}']").count() == 1 and home_cards.nth(1).locator(f"a[href='{MORROW}']").count() == 1)
     check("Home: hero still shows Kestrel Key (BEFORE/AFTER)", page.locator(f"section[aria-labelledby=hero-title] a[href='{CASE}']").count() == 1)
     check("Home: Morrow card has no BEFORE/AFTER labels", not re.search(r"\b(BEFORE|AFTER)\b", home_cards.nth(1).inner_text()) and "original product concept" in home_cards.nth(1).inner_text())
@@ -239,13 +241,14 @@ with sync_playwright() as pw:
     check("Home: no Upwork link in the main content", page.locator("main a[href*='upwork.com']").count() == 0)
     page.goto(BASE + "/work", wait_until="networkidle")
     cards = page.locator("section[aria-label='All projects'] article")
-    check("Work: one card per published project (2)", cards.count() == 2, str(cards.count()))
+    check("Work: one card per published project (3)", cards.count() == 3, str(cards.count()))
+    check("Work: newest first (Kitaloop, Morrow, Kestrel)", cards.nth(0).locator(f"a[href='{KITALOOP}']").count() == 1 and cards.nth(1).locator(f"a[href='{MORROW}']").count() == 1 and cards.nth(2).locator(f"a[href='{CASE}']").count() == 1)
     kc = cards.filter(has=page.locator(f"a[href='{CASE}']"))
     mc = cards.filter(has=page.locator(f"a[href='{MORROW}']"))
     check("Work: Kestrel card shows its category and case-study link", kc.count() == 1 and "Website redesign" in kc.inner_text())
     check("Work: Morrow card shows its category and case-study link", mc.count() == 1 and "SaaS product" in mc.inner_text())
     flt = page.get_by_role("group", name="Filter projects by category")
-    check("Work: category filter shown with two categories", flt.count() == 1 and [b.inner_text().strip() for b in flt.get_by_role("button").all()] == ["All", "SaaS product", "Website redesign"])
+    check("Work: category filter shown with two categories", flt.count() == 1 and [b.inner_text().strip() for b in flt.get_by_role("button").all()] == ["All", "Website redesign", "SaaS product"])
     flt.get_by_role("button", name="SaaS product").click()
     page.wait_for_url(re.compile(r"category=SaaS"))
     page.wait_for_timeout(300)
@@ -253,11 +256,11 @@ with sync_playwright() as pw:
           cards.count() == 1 and mc.count() == 1 and flt.get_by_role("button", name="SaaS product").get_attribute("aria-pressed") == "true")
     flt.get_by_role("button", name="All").click()
     page.wait_for_timeout(300)
-    check("Work: 'All' shows both projects again", cards.count() == 2 and "category=" not in page.url)
+    check("Work: 'All' shows every project again", cards.count() == 3 and "category=" not in page.url)
     page.goto(BASE + "/work?category=Website%20redesign", wait_until="networkidle")
-    check("Work: ?category=Website redesign shows Kestrel only", page.locator("section[aria-label='All projects'] article").count() == 1 and page.locator(f"section[aria-label='All projects'] a[href='{CASE}']").count() == 1)
+    check("Work: ?category=Website redesign shows Kitaloop and Kestrel", page.locator("section[aria-label='All projects'] article").count() == 2 and page.locator(f"section[aria-label='All projects'] a[href='{CASE}']").count() == 1 and page.locator(f"section[aria-label='All projects'] a[href='{KITALOOP}']").count() == 1)
     page.goto(BASE + "/work?category=Nope", wait_until="networkidle")
-    check("Work: unknown ?category= still lists every project", page.locator("section[aria-label='All projects'] article").count() == 2)
+    check("Work: unknown ?category= still lists every project", page.locator("section[aria-label='All projects'] article").count() == 3)
 
     # 3c2. Morrow Forms product case study (no BEFORE/AFTER)
     page.goto(BASE + MORROW, wait_until="networkidle")
@@ -281,6 +284,22 @@ with sync_playwright() as pw:
     check("Morrow: Open Graph image is the Morrow cover", "02-morrow-forms/cover" in (page.locator("meta[property='og:image']").first.get_attribute("content") or ""))
     page.goto(BASE + CASE, wait_until="networkidle")
     check("Kestrel: 'More case studies' links to Morrow Forms", page.locator(f"nav[aria-labelledby=more-work-title] a[href='{MORROW}']").count() == 1)
+    # 3c3. Kitaloop performance redesign case study
+    page.goto(BASE + KITALOOP, wait_until="networkidle")
+    toc_ids = page.evaluate("[...document.querySelectorAll(\"nav[aria-label='On this page'] a\")].map(a => a.getAttribute('href').slice(1))")
+    check("Kitaloop: 12 contents links, each with a matching section", len(toc_ids) == 12 and all(page.locator(f"section[id='{i}']").count() == 1 for i in toc_ids), ",".join(toc_ids))
+    hdr = page.locator("main > article > header").inner_text()
+    check("Kitaloop: disclosure says fictional brand and real, unaffiliated reference", "Self-initiated conceptual project" in hdr and "fictional" in hdr and "no connection" in hdr)
+    sb = page.locator("#scoreboard").inner_text()
+    check("Kitaloop: scoreboard shows 73 vs 100 and 600 ms vs 0 ms", "73" in sb and "100" in sb and "600 ms" in sb and "0 ms" in sb)
+    check("Kitaloop: live, repo and reference links", page.locator("main a[href='https://kitaloop-ewaste-redesign.vercel.app/']").count() >= 3 and page.locator("main a[href='https://github.com/alamgir-ahmed/kitaloop-ewaste-redesign']").count() >= 2 and page.locator("main a[href='https://techwastesmsia.my/']").count() >= 1)
+    psi = page.locator("#pagespeed")
+    psi_text = psi.inner_text()
+    check("Kitaloop: two PageSpeed reports (redesign + reference), 8 screenshots, lab data", psi.locator("article").count() == 2 and psi.locator("img").count() == 8 and "LAB DATA · LIGHTHOUSE" in psi_text)
+    check("Kitaloop: links to both Google reports", psi.locator("a[href*='https-kitaloop-ewaste-redesign-vercel-app/ib04rnwfpe19eeyaon4so6']").count() >= 1 and psi.locator("a[href*='https-techwastesmsia-my/wc6m68a7q3oecyx8pxcbah']").count() >= 1)
+    check("Kitaloop: disclosures mention run variance and missing analytics", "84, 78 and 73" in psi_text and "no analytics" in psi_text)
+    check("Kitaloop: 5 features with screenshots, 5 audit problems", page.locator("#features article").count() == 5 and page.locator("#features article img").count() == 5 and page.locator("#reference ol > li").count() == 5)
+    check("Kitaloop: Open Graph image is the Kitaloop cover", "03-kitaloop/cover" in (page.locator("meta[property='og:image']").first.get_attribute("content") or ""))
     # 3d. About page: photo, honest timeline and skill labels, no repetition of Home
     page.goto(BASE + "/about", wait_until="networkidle")
     main_text = page.locator("main").inner_text()
@@ -422,7 +441,7 @@ with sync_playwright() as pw:
 
     # 9. SEO files
     sm = urllib.request.urlopen(BASE + "/sitemap.xml").read().decode()
-    check("sitemap.xml lists 6 pages (Home, Work, About, Contact, 2 case studies)", sm.count("<loc>") == 6 and all(p in sm for p in ["/work<", "/about<", "/contact<", CASE, MORROW]), str(sm.count("<loc>")))
+    check("sitemap.xml lists 7 pages (Home, Work, About, Contact, 3 case studies)", sm.count("<loc>") == 7 and all(p in sm for p in ["/work<", "/about<", "/contact<", CASE, MORROW, KITALOOP]), str(sm.count("<loc>")))
     rb = urllib.request.urlopen(BASE + "/robots.txt").read().decode()
     check("robots.txt allows crawling and names the sitemap", "Allow: /" in rb and "sitemap.xml" in rb)
     check("Open Graph image served", status("/opengraph-image.jpg") == 200)
