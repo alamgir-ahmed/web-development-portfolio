@@ -6,9 +6,13 @@
 |---|---|
 | BEFORE (live) | https://web-development-portfolio-gamma.vercel.app/ |
 | AFTER (live) | https://after-delta.vercel.app/ |
-| Case study page | In the portfolio site ([`portfolio/`](../../portfolio)); its deployment is pending |
+| Case study page | https://portfolio-sigma-one-2gn0jugkzy.vercel.app/projects/kestrel-key-real-estate-redesign |
 | BEFORE source | [`before/`](before) |
 | AFTER source | [`after/`](after) |
+
+> **Demo limitations:** listings, prices and agents are fictional. The enquiry form validates in the browser and on the server, but nothing is stored or sent. Saved homes and the currency and unit preferences are kept only in the visitor's own browser (`localStorage`). Maps show approximate areas only.
+
+![AFTER home page](docs/screenshots/after-home.jpg)
 
 ## 1. Overview
 A complete redesign case study for an agency that helps international buyers find homes in Malaysia, Thailand, Portugal, Mexico and New Zealand. The work covers research, a conceptual "before" website, a modern "after" website, automated testing and deployment.
@@ -46,7 +50,9 @@ Next.js application ([`after/`](after)).
 | Basic forms | Enquiry form with the same validation in the browser and on the server (`POST /api/enquiry`), accessible error messages and a spam trap (demo only, nothing stored or sent) |
 | No visual tools | Gallery lightbox (keyboard and swipe), repayment estimator, Leaflet/OpenStreetMap maps (approximate areas only) |
 
-![AFTER property page](docs/screenshots/after-property.jpg)
+| Properties search | Property page | Phone |
+|---|---|---|
+| ![AFTER properties search with filters](docs/screenshots/after-properties.jpg) | ![AFTER property page](docs/screenshots/after-property.jpg) | ![AFTER properties page on a phone](docs/screenshots/after-mobile.jpg) |
 
 **Design system:**
 - **Colours:** ink navy, warm sand, paper white and a terracotta accent, all checked for WCAG AA contrast.
@@ -62,7 +68,7 @@ Next.js application ([`after/`](after)).
 | Data | JavaScript file | Typed TypeScript data |
 | Testing | Playwright (Python) | Node.js unit tests, Playwright, axe-core, Lighthouse |
 
-No database, no paid services and no environment variables are required.
+No database, no paid services and no environment variables are required. (The AFTER site optionally reads `NEXT_PUBLIC_SITE_URL` for canonical URLs; on Vercel it falls back to the production domain automatically.)
 
 ## 6. Testing
 All results below come from actual test runs on 2–3 December 2026.
@@ -71,7 +77,7 @@ These counts cover only this project's BEFORE and AFTER sites:
 - **BEFORE:** 42 checks.
 - **AFTER:** 247 checks.
 
-The portfolio website in `portfolio/` has its own separate test suite (257 browser checks plus 5 data tests), which is not included here.
+The portfolio website in `portfolio/` has its own separate test suite, which is not included here.
 
 | Suite | Result |
 |---|---|
@@ -106,6 +112,18 @@ Notes on these results:
 - no sideways scrolling at 390 px.
 
 **Not yet tested:** a real screen reader and physical phones.
+
+### Run the sites locally
+
+```bash
+cd projects/01-real-estate
+
+# AFTER (Next.js) — Node.js 20.9 or newer
+cd after && npm install && npm run dev      # http://localhost:3000
+
+# BEFORE (static HTML) — any static server, from a second terminal
+cd before && python3 -m http.server 8000    # http://localhost:8000
+```
 
 ### Running the tests
 Requirements:
