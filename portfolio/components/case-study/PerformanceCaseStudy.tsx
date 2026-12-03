@@ -88,7 +88,7 @@ export function PerformanceCaseStudy({ p, others }: { p: PerformanceProject; oth
         <TocNav items={toc} />
 
         <div className="min-w-0">
-          <Section id="scoreboard" eyebrow="The result" title="Same scope, measured side by side" intro={p.scoreboard.intro}>
+          <Section id="scoreboard" eyebrow="The result" title="Same look, measured side by side" intro={p.scoreboard.intro}>
             <ul className="grid gap-4 sm:grid-cols-3">
               {p.highlights.map((h) => (
                 <li key={h.label} className="card p-5">
@@ -167,7 +167,7 @@ export function PerformanceCaseStudy({ p, others }: { p: PerformanceProject; oth
               ))}
             </div>
             <div className="mt-6 card p-5">
-              <h3 className="text-lg font-semibold">A new, original identity</h3>
+              <h3 className="text-lg font-semibold">Palette and type</h3>
               <ul className="mt-4 flex flex-wrap gap-4" aria-label="Colour palette">
                 {p.palette.map((c) => (
                   <li key={c.hex} className="flex items-center gap-3">
@@ -176,7 +176,7 @@ export function PerformanceCaseStudy({ p, others }: { p: PerformanceProject; oth
                   </li>
                 ))}
               </ul>
-              <p className="mt-5 text-muted">{p.type} All illustrations and icons are original SVG.</p>
+              <p className="mt-5 text-muted">{p.type} Illustrations and icons are original SVG; photos are licensed from Unsplash.</p>
             </div>
           </Section>
 

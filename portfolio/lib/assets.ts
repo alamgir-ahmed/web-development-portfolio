@@ -70,6 +70,7 @@ export const assets: Record<string, AssetVariant[]> = {
   "03-kitaloop/desktop-book-review": [{ src: "/projects/03-kitaloop/desktop-book-review-960.webp", width: 960, height: 600 }, { src: "/projects/03-kitaloop/desktop-book-review-1440.webp", width: 1440, height: 900 }],
   "03-kitaloop/desktop-rates-search": [{ src: "/projects/03-kitaloop/desktop-rates-search-960.webp", width: 960, height: 600 }, { src: "/projects/03-kitaloop/desktop-rates-search-1440.webp", width: 1440, height: 900 }],
   "03-kitaloop/desktop-business": [{ src: "/projects/03-kitaloop/desktop-business-960.webp", width: 960, height: 600 }, { src: "/projects/03-kitaloop/desktop-business-1440.webp", width: 1440, height: 900 }],
+  "03-kitaloop/desktop-payyou": [{ src: "/projects/03-kitaloop/desktop-payyou-960.webp", width: 960, height: 600 }, { src: "/projects/03-kitaloop/desktop-payyou-1440.webp", width: 1440, height: 900 }],
   "03-kitaloop/desktop-accept": [{ src: "/projects/03-kitaloop/desktop-accept-960.webp", width: 960, height: 600 }, { src: "/projects/03-kitaloop/desktop-accept-1440.webp", width: 1440, height: 900 }],
   "03-kitaloop/mobile-book-step1": [{ src: "/projects/03-kitaloop/mobile-book-step1-390.webp", width: 390, height: 844 }, { src: "/projects/03-kitaloop/mobile-book-step1-780.webp", width: 780, height: 1688 }],
   "03-kitaloop/mobile-menu": [{ src: "/projects/03-kitaloop/mobile-menu-390.webp", width: 390, height: 844 }, { src: "/projects/03-kitaloop/mobile-menu-780.webp", width: 780, height: 1688 }],
