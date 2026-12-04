@@ -105,7 +105,7 @@ with sync_playwright() as pw:
     # 3. Upwork profile links: a secondary option (footer everywhere, plus Contact, About and case-study CTAs),
     #    never in the header, and always the same clean profile URL
     UPWORK = "https://www.upwork.com/freelancers/~0100ed592adb9b6084"
-    EMAIL = "alamgirahmed.designer@gmail.com"
+    EMAIL = "alamgir.webdeveloper@gmail.com"
     expected = {"/": 2, "/work": 1, "/about": 1, "/contact": 2, CASE: 2}
     for path, n in expected.items():
         page.goto(BASE + path, wait_until="networkidle")
@@ -348,8 +348,8 @@ with sync_playwright() as pw:
     page.goto(BASE + "/contact", wait_until="networkidle")
     check("Contact: Upwork and GitHub options shown", page.locator("main a[href*='upwork.com']").count() == 1 and page.locator(f"main a[href='https://github.com/alamgir-ahmed']").count() == 1)
     btn = page.get_by_role("link", name="Email me", exact=True)
-    check("Contact: prominent 'Email me' button with the mailto link", btn.count() == 1 and btn.get_attribute("href") == "mailto:alamgirahmed.designer@gmail.com" and btn.is_visible())
-    addr = page.locator("main a[href='mailto:alamgirahmed.designer@gmail.com']", has_text="alamgirahmed.designer@gmail.com")
+    check("Contact: prominent 'Email me' button with the mailto link", btn.count() == 1 and btn.get_attribute("href") == "mailto:alamgir.webdeveloper@gmail.com" and btn.is_visible())
+    addr = page.locator("main a[href='mailto:alamgir.webdeveloper@gmail.com']", has_text="alamgir.webdeveloper@gmail.com")
     check("Contact: email address shown as a clickable link", addr.count() == 2 and addr.first.is_visible())
     order = page.evaluate("""() => { const all=[...document.querySelectorAll("main a")]; const e=all.findIndex(a=>a.href.startsWith('mailto:')); const u=all.findIndex(a=>a.href.includes('upwork.com')); const g=all.findIndex(a=>a.href==='https://github.com/alamgir-ahmed'); return e>-1 && e<u && e<g; }""")
     check("Contact: email comes before Upwork and GitHub (secondary)", order)
