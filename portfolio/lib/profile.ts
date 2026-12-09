@@ -1,12 +1,12 @@
 // Profile content for the Home and About pages.
 //
 // Honesty rules for this file:
-// - Skills are labelled by the evidence behind them. "Project experience" = used and visible in a
-//   published case study. "Currently learning" = being learned now. "Used in client work" is only
-//   added once real client work supports it (none is listed yet).
-// - The career timeline uses only confirmed facts. No web-development employment or client history is claimed.
+// - Skills are labelled by how they are used, matching the resume and LinkedIn:
+//   "Hands-on" = written and built directly; "AI-assisted" = implemented through Claude Code and
+//   ChatGPT, then reviewed, tested and debugged; "Tools" = development, testing and delivery tools.
+// - The career timeline uses only facts from the resume. No client is named.
 
-export type Evidence = "Project experience" | "Currently learning";
+export type Evidence = "Hands-on" | "AI-assisted" | "Tools";
 
 /** Short skill overview used on Home (the alamgir.ts panel). Same split as the resume and LinkedIn. */
 export const skills = [
@@ -29,62 +29,55 @@ export const skills = [
 ];
 
 export const aboutIntro = {
-  lead: "I build modern, responsive websites that are fast, accessible and easy to maintain.",
+  lead: "I build, redesign and maintain websites hands-on, and I build full-stack web apps through an AI-assisted workflow.",
   paragraphs: [
-    "My work covers the front end and the server side of a website: page structure and design systems, interactive features such as search, filters and forms, and the server routes that validate what users send. I care about the details visitors feel straight away: load speed, how a page works on a phone, and whether people can find what they came for.",
+    "HTML, CSS, WordPress, Elementor and Shopify are my hands-on skills. For JavaScript, TypeScript, React, Next.js, Node.js, PHP and REST API work, I use Claude Code and ChatGPT to implement frontend, backend and full-stack features, then review, test and debug what gets built. I care about the details visitors feel straight away: load speed, how a page works on a phone, and whether people can find what they came for.",
     "Before writing code, I make sure I understand what the business needs the website to do, and I agree the plan first. Every project I publish comes with live demos, its source code and dated test results, so you can judge the work directly.",
   ],
 };
 
-/** Detailed skills for About. Each group says what evidence supports it. */
+/** Detailed skills for About. Each group says how I work with it (see the honesty rules above). */
 export const skillGroups: { title: string; evidence: Evidence; items: string[] }[] = [
   {
+    title: "Websites and CMS",
+    evidence: "Hands-on",
+    items: ["HTML and CSS", "WordPress", "Elementor", "Shopify", "Website maintenance and troubleshooting"],
+  },
+  {
     title: "Frontend development",
-    evidence: "Project experience",
-    items: ["HTML, CSS and JavaScript", "TypeScript", "React", "Next.js (App Router)", "Tailwind CSS"],
+    evidence: "AI-assisted",
+    items: ["JavaScript and TypeScript", "React", "Next.js (App Router)", "Tailwind CSS", "Mobile-first, responsive layouts"],
   },
   {
     title: "Back end and full stack",
-    evidence: "Project experience",
-    items: ["Next.js route handlers (API routes)", "Server-side form validation", "Typed data models", "Static generation"],
+    evidence: "AI-assisted",
+    items: ["Node.js and PHP", "REST API integration", "Next.js route handlers (API routes)", "Server-side form validation"],
   },
   {
-    title: "Responsive design and UI",
-    evidence: "Project experience",
-    items: ["Mobile-first layouts", "Design tokens and design systems", "Accessible dialogs, galleries and sliders", "Interactive maps with Leaflet"],
+    title: "Development tools",
+    evidence: "Tools",
+    items: ["Claude Code", "ChatGPT", "VS Code and Chrome DevTools", "npm"],
   },
   {
-    title: "Performance and SEO",
-    evidence: "Project experience",
-    items: ["Lighthouse and PageSpeed Insights", "Responsive WebP images", "Metadata, sitemaps and canonical URLs", "Semantic HTML"],
-  },
-  {
-    title: "Testing and quality",
-    evidence: "Project experience",
-    items: ["Playwright browser tests", "axe-core accessibility checks", "ESLint and strict TypeScript"],
+    title: "Testing, performance and SEO",
+    evidence: "Tools",
+    items: ["Playwright browser tests", "axe-core accessibility checks", "Lighthouse and PageSpeed Insights", "Metadata, sitemaps and on-page SEO"],
   },
   {
     title: "Git, GitHub and deployment",
-    evidence: "Project experience",
+    evidence: "Tools",
     items: ["Git and GitHub", "Vercel deployment", "README and setup documentation"],
   },
 ];
 
-/** Career timeline, newest first. Only confirmed facts. */
+/** Career timeline, newest first. Only facts from the resume. */
 export const timeline = [
   {
-    when: "Now",
-    title: "Web development",
-    place: "Self-initiated case studies",
-    text: "Building complete website projects, from research to a tested live site, and publishing each one with live demos, source code and test results.",
-    brings: "Where my engineering and design experience come together.",
-  },
-  {
     when: "2016 – present",
-    title: "Freelance graphic designer",
-    place: "Self-employed",
-    text: "Branding, packaging and dieline design, web and print graphics, and social media creatives.",
-    brings: "A trained eye for hierarchy, typography, colour and consistency, which shapes how my websites look and read.",
+    title: "Freelance web developer",
+    place: "Self-employed · international clients",
+    text: "Website development, redesign and maintenance with WordPress, Elementor, Shopify, HTML and CSS, plus frontend, backend and full-stack features built through an AI-assisted workflow with Claude Code and ChatGPT. Self-initiated case studies are published here with live demos, source code and test results.",
+    brings: "Where my engineering background and day-to-day client work come together.",
   },
   {
     when: "2012 – 2015",
@@ -113,8 +106,10 @@ export const approachSteps = [
   { title: "Deploy and improve", text: "Launch, re-test the live site, then improve based on what is measured." },
 ];
 
-export const learning = {
-  title: "AI, agentic AI and workflow automation",
-  text: "I am actively learning how AI models, AI agents and workflow automation can be used in practical web projects, for example to automate repetitive tasks or to add useful AI features to a website. This is an evolving skill. When an AI project is ready, it will be published here with the same evidence as the others: a live demo, source code and test results.",
-  topics: ["AI integration in web apps", "Agentic AI workflows", "Workflow automation"],
+/** How AI fits into the work. Describes the actual workflow; no AI product or result is claimed. */
+export const aiWorkflow = {
+  badge: "AI-assisted workflow",
+  title: "How I build with Claude Code and ChatGPT",
+  text: "I use Claude Code and ChatGPT as development tools. I start from the requirements, break the work into clear tasks and use them to implement JavaScript, TypeScript, React, Next.js, Node.js, PHP and REST API features. Then I review what gets built, run it in the browser, debug and test it, and deploy it with Git, GitHub and Vercel. HTML, CSS, WordPress, Elementor and Shopify work I do hands-on.",
+  topics: ["Claude Code", "ChatGPT", "Review, test and debug", "Deploy with GitHub and Vercel"],
 };

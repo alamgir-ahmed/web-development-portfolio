@@ -4,14 +4,14 @@ import { preload } from "react-dom";
 import { Img } from "@/components/Img";
 import { ArrowRight, ArrowUpRight, Check, Github } from "@/components/icons";
 import { hero } from "@/lib/home";
-import { aboutIntro, approachSteps, learning, skillGroups, timeline } from "@/lib/profile";
+import { aboutIntro, aiWorkflow, approachSteps, skillGroups, timeline } from "@/lib/profile";
 import { featuredProjects, projectPath, publishedProjects } from "@/lib/projects";
 import { site } from "@/lib/site";
 import { variants } from "@/lib/image";
 
 export const metadata: Metadata = {
   title: "About",
-  description: `About ${site.name}, a web developer who builds fast, accessible websites with Next.js, TypeScript and Tailwind CSS, with a background in engineering and graphic design.`,
+  description: `About ${site.name}, an AI-assisted full-stack web developer with hands-on WordPress, Shopify, HTML and CSS skills and a background in electrical engineering.`,
   alternates: { canonical: "/about" },
 };
 
@@ -92,7 +92,7 @@ export default function AboutPage() {
             <p className="eyebrow">Technical skills</p>
             <h2 id="skills-title" className="mt-4 text-3xl font-semibold md:text-[2.75rem]">What I work with</h2>
             <p className="mt-5 text-lg text-muted">
-              Each group is labelled by the evidence behind it. <strong className="font-semibold text-fg">Project experience</strong> means you can see it working in a published case study.
+              Each group is labelled by how I work with it. <strong className="font-semibold text-fg">Hands-on</strong> means I build it directly. <strong className="font-semibold text-fg">AI-assisted</strong> means I implement it with Claude Code and ChatGPT, then review, test and debug the result.
             </p>
           </div>
           {lead && (
@@ -123,9 +123,9 @@ export default function AboutPage() {
         <div className="container-page grid gap-12 py-20 md:py-28 lg:grid-cols-[0.8fr_1.4fr] lg:gap-16">
           <div className="reveal lg:sticky lg:top-28 lg:self-start">
             <p className="eyebrow">Background</p>
-            <h2 id="background-title" className="mt-4 text-3xl font-semibold md:text-[2.75rem]">Engineering, design, then the web</h2>
+            <h2 id="background-title" className="mt-4 text-3xl font-semibold md:text-[2.75rem]">Engineering, then the web</h2>
             <p className="mt-5 text-lg text-muted">
-              My path to web development runs through electrical engineering and graphic design. Each one shapes how I build websites today.
+              My path to web development started in electrical and electronic engineering. That training still shapes how I plan, test and debug websites today.
             </p>
           </div>
           <ol className="relative border-l border-line-strong">
@@ -166,18 +166,18 @@ export default function AboutPage() {
         </ol>
       </section>
 
-      {/* 5. Current learning and direction */}
+      {/* 5. AI-assisted workflow */}
       <section aria-labelledby="learning-title" className="container-page">
         <div className="reveal relative overflow-hidden rounded-3xl border border-lab/30 bg-panel p-7 sm:p-10 md:p-12">
           <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 size-72 rounded-full bg-lab/15 blur-3xl" />
           <div className="relative grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
             <div className="max-w-3xl">
-              <span className="inline-flex rounded-full border border-lab/40 bg-lab/10 px-3 py-1 font-mono text-xs uppercase tracking-wider text-lab">Currently learning</span>
-              <h2 id="learning-title" className="mt-5 text-2xl font-semibold md:text-4xl">{learning.title}</h2>
-              <p className="mt-4 text-muted md:text-lg">{learning.text}</p>
+              <span className="inline-flex rounded-full border border-lab/40 bg-lab/10 px-3 py-1 font-mono text-xs uppercase tracking-wider text-lab">{aiWorkflow.badge}</span>
+              <h2 id="learning-title" className="mt-5 text-2xl font-semibold md:text-4xl">{aiWorkflow.title}</h2>
+              <p className="mt-4 text-muted md:text-lg">{aiWorkflow.text}</p>
             </div>
             <ul className="flex flex-wrap gap-2 lg:max-w-xs lg:justify-end">
-              {learning.topics.map((t) => (
+              {aiWorkflow.topics.map((t) => (
                 <li key={t} className="rounded-full border border-line-strong bg-ink px-3 py-1.5 text-sm">{t}</li>
               ))}
             </ul>
