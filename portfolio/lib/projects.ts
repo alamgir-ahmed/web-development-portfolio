@@ -9,13 +9,13 @@ import { slotwise } from "./projects/slotwise.ts";
  *   1. Create lib/projects/<name>.ts (a RedesignProject, a ProductProject with format: "product", or a PerformanceProject with format: "performance"), put its images in public/projects/<folder>/
  *      and register them in lib/assets.ts.
  *   2. Add the project to this list.
- *   3. Set `published: true` to show it, and `featured: 1–3` to also show it in Home's Selected work.
+ *   3. Set `published: true` to show it, and `featured: 1–4` to also show it in Home's Selected work.
  * The Work page, Home, case-study pages and the sitemap all read from the helpers below.
  */
 export const projects: Project[] = [slotwise, kitaloop, morrowForms, realEstate];
 
 /** Home shows at most this many featured projects. */
-export const MAX_FEATURED = 3;
+export const MAX_FEATURED = 4;
 
 export function selectPublished(list: Project[]): Project[] {
   return list.filter((p) => p.published);

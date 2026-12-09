@@ -8,23 +8,23 @@
 
 export type Evidence = "Project experience" | "Currently learning";
 
-/** Short skill overview used on Home. Every item is demonstrated in the published case studies. */
+/** Short skill overview used on Home (the alamgir.ts panel). Same split as the resume and LinkedIn. */
 export const skills = [
   {
-    title: "Front-end",
-    items: ["HTML, CSS and JavaScript", "TypeScript", "React and Next.js (App Router)", "Tailwind CSS and design tokens"],
+    title: "Hands-on",
+    items: ["HTML and CSS", "WordPress", "Elementor", "Shopify"],
   },
   {
-    title: "UX and accessibility",
-    items: ["Mobile-first, responsive layouts", "Semantic HTML and keyboard support", "WCAG AA colour contrast", "Clear forms with inline errors"],
+    title: "AI-assisted development",
+    items: ["JavaScript and TypeScript", "React and Next.js", "Node.js and PHP", "REST API integration", "Backend and full-stack features"],
   },
   {
-    title: "Quality and testing",
-    items: ["Playwright browser tests", "axe-core accessibility checks", "Lighthouse and PageSpeed Insights", "ESLint and strict type checking"],
+    title: "Development tools",
+    items: ["Claude Code", "ChatGPT", "VS Code and Chrome DevTools"],
   },
   {
     title: "Delivery",
-    items: ["Git and GitHub", "Vercel deployment", "SEO metadata, sitemaps and canonical URLs", "Free maps with Leaflet and OpenStreetMap"],
+    items: ["Git and GitHub", "Vercel deployment", "Testing and debugging", "Performance and on-page SEO"],
   },
 ];
 

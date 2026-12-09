@@ -12,6 +12,7 @@ export const slotwise: ProductProject = {
   slug: "slotwise-appointment-booking-saas",
   number: "04",
   published: true,
+  featured: 4,
   category: "SaaS product",
   title: "Slotwise",
   tagline: "A full-stack appointment booking app: clients book, move and cancel online, and the studio runs its calendar, services and hours from one dashboard.",

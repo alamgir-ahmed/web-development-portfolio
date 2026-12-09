@@ -10,9 +10,9 @@ function resolveSiteUrl(): string {
 
 export const site = {
   name: "Alamgir Ahmed",
-  role: "Web Developer",
+  role: "AI-Assisted Full-Stack Web Developer",
   description:
-    "Alamgir Ahmed is a web developer who redesigns and rebuilds websites with Next.js, TypeScript and Tailwind CSS. Each case study shows the full process, live demos, source code and real test results.",
+    "Alamgir Ahmed is an AI-assisted full-stack web developer: hands-on with WordPress, Shopify, HTML and CSS, and building React and Next.js web apps with Claude Code.",
   url: resolveSiteUrl(),
   /**
    * The public Upwork profile link. Leave it empty to hide every Upwork button.

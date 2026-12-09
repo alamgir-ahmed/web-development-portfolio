@@ -44,6 +44,9 @@ function BrowserFrame({ shot, sizes, url }: { shot: Shot; sizes: string; url: st
   );
 }
 
+/** The first card is wide; the last one is too when it would otherwise sit alone in its row. */
+const isWide = (i: number, total: number) => i === 0 || (i === total - 1 && total % 2 === 0);
+
 function hostOf(url: string) {
   try { return new URL(url).host; } catch { return url; }
 }
@@ -217,8 +220,8 @@ export default function Home() {
         </div>
         <ol className="mt-12 grid gap-8 lg:grid-cols-2">
           {featuredProjects.map((p, i) => (
-            <li key={p.slug} className={`reveal ${i === 0 ? "lg:col-span-2" : ""}`}>
-              <FeaturedProject project={p} wide={i === 0} />
+            <li key={p.slug} className={`reveal ${isWide(i, featuredProjects.length) ? "lg:col-span-2" : ""}`}>
+              <FeaturedProject project={p} wide={isWide(i, featuredProjects.length)} />
             </li>
           ))}
         </ol>
@@ -227,7 +230,7 @@ export default function Home() {
       {/* 3. Technical expertise */}
       <section aria-labelledby="skills-title" className="border-y border-line bg-panel/40">
         <div className="container-page py-20 md:py-28">
-          <SectionHead id="skills-title" eyebrow="Technical expertise" title="My development toolkit" text="The technologies behind the projects above. Each one is used in a published case study or in this portfolio itself." />
+          <SectionHead id="skills-title" eyebrow="Technical expertise" title="My development toolkit" text="HTML, CSS, WordPress, Elementor and Shopify are hands-on skills. JavaScript, React, Next.js, TypeScript, Node.js, PHP and REST APIs are implemented through an AI-assisted workflow with Claude Code and ChatGPT." />
           <div className="mt-12 grid gap-8 lg:grid-cols-[1.15fr_1fr] lg:items-start">
             <ul className="grid min-w-0 grid-cols-2 gap-3 sm:grid-cols-3">
               {stack.map((s) => (

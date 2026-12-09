@@ -3,36 +3,37 @@
 
 /** Shared with the About page and the footer (`hero.supporting`). Do not change without checking both. */
 export const hero = {
-  eyebrow: "Web Developer",
+  eyebrow: "AI-Assisted Full-Stack Web Developer",
   title: "Websites that load fast, work on every screen and are easy to use.",
-  // U+2011 (non-breaking hyphen) keeps "AI-powered" on one line.
-  supporting: "Building modern web experiences and exploring AI‑powered solutions.",
+  // U+2011 (non-breaking hyphen) keeps "AI-assisted" on one line.
+  supporting: "From requirements to deployment: websites and web apps built, tested and shipped through an AI‑assisted workflow.",
   intro:
     "I plan, design and build responsive websites with Next.js, TypeScript and Tailwind CSS, and I test them properly before they go live.",
 };
 
 /** The personal introduction at the top of Home. */
 export const intro = {
-  headline: "I build fast, accessible websites and web apps, and I test every one before it goes live.",
-  text: "I plan, design and develop responsive websites with Next.js, TypeScript and Tailwind CSS. Every project I publish comes with a live demo, public source code and dated test results.",
+  headline: "I build websites and full-stack web apps, using AI tools to code faster and testing every one before it goes live.",
+  text: "I work hands-on with HTML, CSS, WordPress, Elementor and Shopify. For JavaScript, TypeScript, React, Next.js, Node.js, PHP and REST API work, I use a structured AI-assisted workflow with Claude Code and ChatGPT: I set the requirements, review what gets built, then debug, test and deploy it with GitHub and Vercel.",
 };
 
 /**
- * The core stack shown as tiles. Each item is used in at least one published case study
- * or in this portfolio itself (Next.js, React, TypeScript and Tailwind CSS).
+ * The toolkit shown as tiles. `area` says how each one is used: hands-on, through an
+ * AI-assisted workflow (Claude Code and ChatGPT), or as a development and delivery tool.
+ * The strip under the hero shows the first eight.
  */
 export const stack: { name: string; mark: string; area: string }[] = [
-  { name: "Next.js", mark: "N", area: "Framework" },
-  { name: "React", mark: "Re", area: "UI library" },
-  { name: "TypeScript", mark: "TS", area: "Language" },
-  { name: "JavaScript", mark: "JS", area: "Language" },
-  { name: "HTML & CSS", mark: "</>", area: "Markup and styling" },
-  { name: "Tailwind CSS", mark: "Tw", area: "Styling" },
-  { name: "Node.js", mark: "Nd", area: "Build scripts and server routes" },
-  { name: "Leaflet", mark: "Lf", area: "Interactive maps" },
-  { name: "Playwright", mark: "Pw", area: "Browser testing" },
-  { name: "axe-core", mark: "ax", area: "Accessibility testing" },
-  { name: "Lighthouse", mark: "Lh", area: "Performance audits" },
+  { name: "HTML & CSS", mark: "</>", area: "Hands-on" },
+  { name: "WordPress", mark: "Wp", area: "Hands-on" },
+  { name: "Elementor", mark: "El", area: "Hands-on" },
+  { name: "Shopify", mark: "Sh", area: "Hands-on" },
+  { name: "React & Next.js", mark: "N", area: "AI-assisted development" },
+  { name: "TypeScript", mark: "TS", area: "AI-assisted development" },
+  { name: "Claude Code", mark: "CC", area: "Development tool" },
+  { name: "ChatGPT", mark: "GP", area: "Development tool" },
+  { name: "JavaScript", mark: "JS", area: "AI-assisted development" },
+  { name: "Node.js", mark: "Nd", area: "AI-assisted development" },
+  { name: "PHP & REST APIs", mark: "API", area: "AI-assisted development" },
   { name: "Git, GitHub & Vercel", mark: "Gt", area: "Version control and deployment" },
 ];
 

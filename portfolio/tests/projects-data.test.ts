@@ -24,8 +24,9 @@ test("featured projects are published only, ordered by position and capped", () 
     make("plain", { published: true, featured: undefined }),
     make("second", { published: true, featured: 2 }),
     make("fourth", { published: true, featured: 4 }),
+    make("fifth", { published: true, featured: 5 }),
   ];
-  assert.deepEqual(selectFeatured(list).map((p) => p.slug), ["first", "second", "third"]);
+  assert.deepEqual(selectFeatured(list).map((p) => p.slug), ["first", "second", "third", "fourth"]);
   assert.equal(selectFeatured(list).length, MAX_FEATURED);
 });
 
@@ -79,7 +80,7 @@ test("real data: a product project has no BEFORE/AFTER fields", () => {
 test("real data: Project 03 (Kitaloop) is a published performance redesign, featured third", () => {
   const k = projects.find((p) => p.slug === "kitaloop-ewaste-redesign");
   assert.ok(k && k.published && isPerformance(k), "Kitaloop is a published performance project");
-  assert.deepEqual(selectFeatured(projects).map((p) => p.slug), ["kestrel-key-real-estate-redesign", "morrow-forms", "kitaloop-ewaste-redesign"]);
+  assert.deepEqual(selectFeatured(projects).map((p) => p.slug).slice(0, 3), ["kestrel-key-real-estate-redesign", "morrow-forms", "kitaloop-ewaste-redesign"]);
   if (isPerformance(k)) {
     assert.equal(liveUrl(k), "https://kitaloop-ewaste-redesign.vercel.app/");
     assert.ok(k.links.reference.startsWith("https://") && k.links.repo.includes("github.com/alamgir-ahmed/"));
@@ -93,10 +94,11 @@ test("real data: projects are listed newest first", () => {
   assert.deepEqual(projects.map((p) => p.number), ["04", "03", "02", "01"]);
 });
 
-test("real data: Slotwise is a published, unfeatured product with real links", () => {
+test("real data: Slotwise is a published product, featured fourth, with real links", () => {
   const s = projects.find((p) => p.slug === "slotwise-appointment-booking-saas");
   assert.ok(s && s.published && isProduct(s), "Slotwise is a published product");
-  assert.equal(s.featured, undefined, "Home's Selected work is unchanged");
+  assert.equal(s.featured, 4, "Slotwise is the fourth project on Home");
+  assert.deepEqual(selectFeatured(projects).map((p) => p.slug)[3], "slotwise-appointment-booking-saas");
   if (isProduct(s)) {
     assert.equal(liveUrl(s), "https://slotwise-booking-saas.vercel.app/");
     assert.ok(s.links.repo.startsWith("https://github.com/alamgir-ahmed/"));
